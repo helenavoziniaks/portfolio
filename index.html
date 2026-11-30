@@ -142,6 +142,31 @@
     .journey-dialog { --light: #f2f3ed; --accent: #aaa; }
     @media (hover: none) { .moment-extra { grid-template-rows: 1fr; opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .moment-extra { transition: none; } }
+
+    body { background: #0b0b0b; transition: background-color .4s; }
+    body.robotics-theme { background: #061729; }
+    .journey-window { position: relative; isolation: isolate; transition: background-color .4s, border-color .4s; }
+    .robotics-theme .journey-window { background: #0b2138; border-color: #5edfff75; }
+    .circuit { position: absolute; inset: 0; overflow: hidden; z-index: -1; opacity: 0; pointer-events: none; transition: opacity .4s;
+      background: linear-gradient(90deg, #69deff1a 1px, transparent 1px), linear-gradient(#69deff1a 1px, transparent 1px); background-size: 48px 48px; }
+    .robotics-theme .circuit { opacity: 1; }
+    .circuit::before, .circuit::after { content: ""; position: absolute; inset: 20% -208px auto; height: 2px;
+      background: repeating-linear-gradient(90deg, transparent 0 50px, #67eaff 50px 58px, #67eaff45 58px 140px, transparent 140px 208px);
+      filter: drop-shadow(0 0 8px #67eaff); translate: var(--trace, 0px) 0; }
+    .circuit::after { top: 81%; translate: calc(-1 * var(--trace, 0px)) 0; }
+    .moment button { align-items: stretch; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, #41444e, #131316); }
+    .moment-date { position: relative; z-index: 1; color: var(--moment-accent, #eee); font: 750 .9rem ui-monospace, monospace; }
+    .moment-category { color: var(--moment-accent, #ddd); font-size: .85rem; }
+    .moment strong { line-height: 1.12; }
+    .moment button:hover, .moment button:focus-visible { border-color: var(--moment-accent, #fff); box-shadow: inset 0 0 1.25rem #78dfff30; }
+    .moment-robotics { --moment-accent: #7bebff; }
+    .moment-robotics button { background: repeating-linear-gradient(0deg, transparent 0 11px, #67eaff12 11px 12px), radial-gradient(circle at 90% 0, #226184, #0b2035 78%); }
+    .moment-brazil { --moment-accent: #ffe36b; }
+    .moment-brazil button { border: 2px solid #ffe36b; background: linear-gradient(150deg, #007d49 45%, #163e9e 90%); }
+    .moment-brazil button::before { content: ""; position: absolute; inset: 20% 12% 35%; background: #ffe36b; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+    .journey-dialog.is-brazil { --accent: #ffe36b; background: linear-gradient(150deg, #005739, #15336d); }
+    .robotics-theme .projects { background: radial-gradient(ellipse at 50% 0%, #124669, transparent 65%), #09182d; border-color: #2d6484; }
+    @media (prefers-reduced-motion: reduce) { body, .journey-window, .circuit { transition: none; } }
   </style>
 </head>
 <body>
@@ -162,6 +187,7 @@
     <p>Role para percorrer a galeria. Selecione um cartão para ver os detalhes.</p>
     <section class="journey" aria-label="Galeria da trajetória">
       <div class="journey-window">
+        <div class="circuit" aria-hidden="true"></div>
         <div class="journey-rail"></div>
       </div>
     </section>
@@ -213,12 +239,95 @@
 
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', schedule);
-    // Preencha photo com o caminho da imagem do capítulo e detail com seu relato.
     const chapters = [
-      { title: 'Primeiros passos', color: '#484752', photo: '', preview: 'O início da minha trajetória.', detail: 'Em breve, vou contar como essa trajetória começou.' },
-      { title: 'Robótica', color: '#233856', photo: '', preview: 'Experiências com robótica.', detail: 'Aqui vou reunir os momentos da minha trajetória na robótica.' },
-      { title: 'Projetos', color: '#4c3447', photo: '', preview: 'Ideias que saíram do papel.', detail: 'Aqui vou contar como desenvolvi meus projetos e o que aprendi com eles.' },
-      { title: 'Próximos passos', color: '#344841', photo: '', preview: 'O que vem pela frente.', detail: 'Este espaço está reservado para novas experiências.' },
+      {
+        "title": "Aprovação no processo seletivo do Colégio Estadual do Paraná",
+        "date": "2021",
+        "category": "Educação",
+        "robotics": false,
+        "brazil": false,
+        "detail": "Aprovação no processo seletivo do Colégio Estadual do Paraná."
+      },
+      {
+        "title": "Atleta revelação no voleibol feminino",
+        "date": "2024",
+        "category": "Voleibol",
+        "robotics": false,
+        "brazil": false,
+        "detail": "Atleta revelação no voleibol feminino."
+      },
+      {
+        "title": "Trabalho voluntário no Museu Guido Straube",
+        "date": "2025",
+        "category": "Voluntariado",
+        "robotics": false,
+        "brazil": false,
+        "detail": "Trabalho voluntário no Museu Guido Straube."
+      },
+      {
+        "title": "Início na robótica FTC e fundação da equipe rookie SIRIUS ROBOCEP",
+        "date": "Outubro de 2025",
+        "category": "Robótica",
+        "robotics": true,
+        "brazil": false,
+        "detail": "Minha trajetória na FTC começou em outubro de 2025, com a fundação da equipe rookie SIRIUS ROBOCEP."
+      },
+      {
+        "title": "Gestora da equipe SIRIUS",
+        "date": "Novembro de 2025",
+        "category": "Robótica",
+        "robotics": true,
+        "brazil": false,
+        "detail": "Assumi a gestão da equipe SIRIUS em novembro de 2025."
+      },
+      {
+        "title": "Entrada na equipe Acrux ROBOCEP FTC",
+        "date": "2026",
+        "category": "Robótica",
+        "robotics": true,
+        "brazil": false,
+        "detail": "Entrada na equipe Acrux ROBOCEP FTC."
+      },
+      {
+        "title": "Aprovação na Seleção Brasileira de Robótica na categoria FGC",
+        "date": "2026",
+        "category": "Seleção Brasileira",
+        "robotics": true,
+        "brazil": true,
+        "detail": "Fui aprovada na Seleção Brasileira de Robótica na categoria FGC (FIRST Global Challenge)."
+      },
+      {
+        "title": "Fundação da equipe ROBOCEP FRC",
+        "date": "2026",
+        "category": "Robótica",
+        "robotics": true,
+        "brazil": false,
+        "detail": "Fundação da equipe ROBOCEP FRC."
+      },
+      {
+        "title": "Campeã estadual da TBR",
+        "date": "2026",
+        "category": "Robótica",
+        "robotics": true,
+        "brazil": false,
+        "detail": "Campeã estadual da TBR."
+      },
+      {
+        "title": "Classificação para a fase estadual da OBR",
+        "date": "2026",
+        "category": "Robótica",
+        "robotics": true,
+        "brazil": false,
+        "detail": "Classificação para a fase estadual da OBR."
+      },
+      {
+        "title": "Vencedora do Reach Award na FTC",
+        "date": "2026",
+        "category": "Robótica",
+        "robotics": true,
+        "brazil": false,
+        "detail": "Vencedora do Reach Award na FTC."
+      }
     ];
     const journey = document.querySelector('.journey');
     const journeyWindow = journey.querySelector('.journey-window');
@@ -230,10 +339,15 @@
     for (const chapter of chapters) {
       const moment = document.createElement('article');
       moment.className = 'moment';
+      moment.classList.toggle('moment-robotics', chapter.robotics);
+      moment.classList.toggle('moment-brazil', chapter.brazil);
       const button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('aria-haspopup', 'dialog');
-      button.style.setProperty('--chapter-color', chapter.color);
+      const date = document.createElement('span');
+      date.className = 'moment-date';
+      date.textContent = chapter.date;
+      button.append(date);
       if (chapter.photo) {
         const photo = document.createElement('img');
         photo.src = chapter.photo;
@@ -243,13 +357,15 @@
       }
       const copy = document.createElement('span');
       copy.className = 'moment-copy';
-      copy.innerHTML = '<strong></strong><span class="moment-extra"><span class="moment-preview"></span></span>';
+      copy.innerHTML = '<span class="moment-category"></span><strong></strong><span class="moment-extra"><span class="moment-preview"></span></span>';
+      copy.querySelector('.moment-category').textContent = chapter.category;
       copy.querySelector('strong').textContent = chapter.title;
-      copy.querySelector('.moment-preview').textContent = chapter.preview + ' Ver detalhes';
+      copy.querySelector('.moment-preview').textContent = 'Ver detalhes';
       button.append(copy);
       button.addEventListener('click', () => {
         momentDialog.querySelector('h3').textContent = chapter.title;
-        momentDialog.querySelector('.moment-detail').textContent = chapter.detail;
+        momentDialog.querySelector('.moment-detail').textContent = chapter.date + ' · ' + chapter.detail;
+        momentDialog.classList.toggle('is-brazil', chapter.brazil);
         momentDialog.showModal();
       });
       button.addEventListener('focus', () => {
@@ -276,8 +392,15 @@
         ? Math.max(0, Math.min(travel, -journey.getBoundingClientRect().top))
         : 0;
       rail.style.setProperty('--rail-x', -offset + 'px');
+      const position = journey.classList.contains('is-animated') ? offset : journeyWindow.scrollLeft;
+      const bounds = journey.getBoundingClientRect();
+      const start = rail.querySelector('.moment-robotics').offsetLeft;
+      const active = bounds.top <= 0 && (position + journeyWindow.clientWidth * .64 >= start || bounds.bottom <= innerHeight * .28);
+      document.body.classList.toggle('robotics-theme', active);
+      if (!motionPreference.matches) journey.style.setProperty('--trace', -(position % 208) + 'px');
     }
 
+    journeyWindow.addEventListener('scroll', schedule, { passive: true });
     new ResizeObserver(updateJourneyLayout).observe(journeyWindow);
     motionPreference.addEventListener('change', updateJourneyLayout);
     updateJourneyLayout();
