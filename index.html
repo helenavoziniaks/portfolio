@@ -76,6 +76,37 @@
     .level-dialog p { margin: .8rem 0 1.2rem; font-size: 1rem; }
     .level-dialog button { padding: .55rem .85rem; border: 1px solid #ccc; border-radius: .25rem; background: #f2f3ed; color: #151515; font: inherit; cursor: pointer; }
     @media (max-width: 700px) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .journey { --pin: max(31rem, 88svh); position: relative; margin: 3rem -7vw; }
+    .journey.is-animated { min-height: calc(var(--pin) + var(--travel, 0px)); }
+    .journey-window { overflow-x: auto; background: #141414; border-block: 1px solid #ffffff25; }
+    .journey.is-animated .journey-window { position: sticky; top: 0; height: var(--pin); overflow: clip; }
+    .journey-rail {
+      display: flex; align-items: center; width: max-content; min-height: var(--pin);
+      gap: clamp(1rem, 3vw, 2.5rem); padding: 2rem 7vw;
+      transform: translate3d(var(--rail-x, 0px), 0, 0);
+    }
+    .moment { width: clamp(14rem, 31vw, 25rem); flex: none; }
+    .moment:nth-child(3n + 1) { translate: 0 -2.5rem; }
+    .moment:nth-child(3n) { translate: 0 2.5rem; }
+    .moment button {
+      display: flex; align-items: end; width: 100%; text-align: left; padding: 1rem;
+      height: clamp(17rem, 49svh, 26rem); position: relative; overflow: hidden;
+      border-radius: .9rem; border: 1px solid #ffffff40; color: #fff;
+      background: linear-gradient(150deg, var(--chapter-color), #151515 84%); cursor: pointer;
+    }
+    .moment img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .moment button::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #000e); }
+    .moment-copy { position: relative; z-index: 1; display: grid; gap: .4rem; }
+    .moment strong { font-size: clamp(1.15rem, 3vw, 1.7rem); line-height: 1; }
+    .moment-preview { color: #ddd; font-size: .9rem; }
+    .moment-extra { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .2s, opacity .2s; }
+    .moment-extra > span { overflow: hidden; }
+    .moment button:hover .moment-extra, .moment button:focus-visible .moment-extra { grid-template-rows: 1fr; opacity: 1; }
+    .moment button:focus-visible { outline-offset: -5px; }
+    .journey-dialog { --light: #f2f3ed; --accent: #aaa; }
+    @media (hover: none) { .moment-extra { grid-template-rows: 1fr; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .moment-extra { transition: none; } }
   </style>
 </head>
 <body>
@@ -93,6 +124,17 @@
   <main id="portfolio" tabindex="-1">
     <h2>Minha trajetória</h2>
     <p>Um currículo em formato de portfólio, com um pouco da minha história e dos projetos que já realizei.</p>
+    <p>Role para percorrer a galeria. Selecione um cartão para ver os detalhes.</p>
+    <section class="journey" aria-label="Galeria da trajetória">
+      <div class="journey-window">
+        <div class="journey-rail"></div>
+      </div>
+    </section>
+    <dialog class="level-dialog journey-dialog" aria-labelledby="moment-title">
+      <h3 id="moment-title"></h3>
+      <p class="moment-detail"></p>
+      <form method="dialog"><button type="submit">Voltar à trajetória</button></form>
+    </dialog>
     <section class="projects" id="projetos" aria-labelledby="level-heading">
       <div class="console">
         <div class="console-bar">PROJETOS</div>
@@ -125,6 +167,7 @@
 
     function render() {
       frame = 0;
+      renderJourney();
       const distance = Math.max(1, intro.offsetHeight - stage.offsetHeight);
       const progress = Math.min(1, Math.max(0, -intro.getBoundingClientRect().top / distance));
       stage.style.setProperty('--progress', progress);
@@ -139,6 +182,75 @@
 
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', schedule);
+    // Preencha photo com o caminho da imagem do capítulo e detail com seu relato.
+    const chapters = [
+      { title: 'Primeiros passos', color: '#484752', photo: '', preview: 'O início da minha trajetória.', detail: 'Em breve, vou contar como essa trajetória começou.' },
+      { title: 'Robótica', color: '#233856', photo: '', preview: 'Experiências com robótica.', detail: 'Aqui vou reunir os momentos da minha trajetória na robótica.' },
+      { title: 'Projetos', color: '#4c3447', photo: '', preview: 'Ideias que saíram do papel.', detail: 'Aqui vou contar como desenvolvi meus projetos e o que aprendi com eles.' },
+      { title: 'Próximos passos', color: '#344841', photo: '', preview: 'O que vem pela frente.', detail: 'Este espaço está reservado para novas experiências.' },
+    ];
+    const journey = document.querySelector('.journey');
+    const journeyWindow = journey.querySelector('.journey-window');
+    const rail = journey.querySelector('.journey-rail');
+    const momentDialog = document.querySelector('.journey-dialog');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    let travel = 0;
+
+    for (const chapter of chapters) {
+      const moment = document.createElement('article');
+      moment.className = 'moment';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.style.setProperty('--chapter-color', chapter.color);
+      if (chapter.photo) {
+        const photo = document.createElement('img');
+        photo.src = chapter.photo;
+        photo.alt = '';
+        photo.loading = 'lazy';
+        button.append(photo);
+      }
+      const copy = document.createElement('span');
+      copy.className = 'moment-copy';
+      copy.innerHTML = '<strong></strong><span class="moment-extra"><span class="moment-preview"></span></span>';
+      copy.querySelector('strong').textContent = chapter.title;
+      copy.querySelector('.moment-preview').textContent = chapter.preview + ' Ver detalhes';
+      button.append(copy);
+      button.addEventListener('click', () => {
+        momentDialog.querySelector('h3').textContent = chapter.title;
+        momentDialog.querySelector('.moment-detail').textContent = chapter.detail;
+        momentDialog.showModal();
+      });
+      button.addEventListener('focus', () => {
+        if (!button.matches(':focus-visible') || !journey.classList.contains('is-animated')) return;
+        const item = button.getBoundingClientRect();
+        const viewport = journeyWindow.getBoundingClientRect();
+        if (item.left >= viewport.left && item.right <= viewport.right) return;
+        const offset = moment.offsetLeft + moment.offsetWidth / 2 - journeyWindow.clientWidth / 2;
+        scrollTo(0, scrollY + journey.getBoundingClientRect().top + Math.max(0, Math.min(travel, offset)));
+      });
+      moment.append(button);
+      rail.append(moment);
+    }
+
+    function updateJourneyLayout() {
+      travel = Math.max(0, rail.offsetWidth - journeyWindow.clientWidth);
+      journey.classList.toggle('is-animated', travel > 0 && !motionPreference.matches);
+      journey.style.setProperty('--travel', travel + 'px');
+      schedule();
+    }
+
+    function renderJourney() {
+      const offset = journey.classList.contains('is-animated')
+        ? Math.max(0, Math.min(travel, -journey.getBoundingClientRect().top))
+        : 0;
+      rail.style.setProperty('--rail-x', -offset + 'px');
+    }
+
+    new ResizeObserver(updateJourneyLayout).observe(journeyWindow);
+    motionPreference.addEventListener('change', updateJourneyLayout);
+    updateJourneyLayout();
+
     render();
 
     const levels = document.querySelector('.levels');
