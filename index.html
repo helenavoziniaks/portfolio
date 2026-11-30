@@ -59,23 +59,58 @@
       .track { display: none }
     }
 
-    .projects { --accent: #ff595e; --light: #f2f3ed; margin-top: 4rem; color: var(--light); color-scheme: dark; }
-    .console { overflow: hidden; max-width: 76rem; border: 1px solid #555; border-radius: 1rem; background: #181a1c; box-shadow: 0 1rem 2.5rem #0006; }
-    .console-bar { display: flex; align-items: center; gap: .75rem; padding: 1rem clamp(1rem, 3vw, 2rem); border-bottom: 3px solid var(--accent); background: #242628; font: 700 .875rem ui-monospace, monospace; letter-spacing: .14em; }
-    .console-bar::before { content: ""; width: .7rem; height: .7rem; background: var(--accent); border: 2px solid #ff9c9e; box-shadow: 2px 2px #0d0d0d; }
-    .console-body { padding: clamp(1rem, 4vw, 3rem); background-image: linear-gradient(#ffffff07 1px, transparent 1px), linear-gradient(90deg, #ffffff07 1px, transparent 1px); background-size: 24px 24px; }
-    .projects h2 { font: 900 clamp(1.35rem, 4.5vw, 2.7rem) ui-monospace, monospace; letter-spacing: -.045em; text-transform: uppercase; }
-    .levels { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: clamp(.7rem, 2vw, 1.2rem); grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .level { display: grid; gap: .6rem; width: 100%; padding: .5rem; text-align: left; color: #f5f5f5; background: #303235; border: 2px solid #626569; border-radius: .45rem; box-shadow: 0 4px #0c0c0c; cursor: pointer; }
-    .level:hover, .level:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
-    .level-preview { display: block; width: 100%; aspect-ratio: 1; background: #fff; border: 2px solid #151515; }
-    .level-label { padding: .1rem .2rem .25rem; font: 700 .875rem ui-monospace, monospace; }
+
+    .projects {
+      --electric: #ffe760; --lime: #c6fc72; --cyan: #73f9ef;
+      position: relative; isolation: isolate; overflow: hidden;
+      margin: 4rem -7vw 0; padding: 5rem clamp(1.25rem, 9vw, 9rem);
+      background: radial-gradient(ellipse at 50% 0%, #322557, transparent 62%), #10122c;
+      border-block: 4px solid #494175;
+    }
+    .projects header { position: relative; max-width: 40rem; margin: auto; text-align: center; }
+    .projects h2 { font: 900 clamp(2rem, 7vw, 5rem)/1 ui-monospace, monospace; letter-spacing: -.065em; text-transform: uppercase; color: var(--electric); text-shadow: 4px 4px #674a94; }
+    .projects header p { margin-inline: auto; }
+    .levels { position: relative; list-style: none; max-width: 68rem; margin: 2.5rem auto 0; padding: 0; display: grid; gap: 1.4rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .level { --card-accent: var(--electric); display: grid; grid-template-rows: auto 1fr; min-width: 0; background: #1c2040; border: 3px solid #545783; box-shadow: 5px 5px #090b21; }
+    .level:nth-child(3n + 2) { --card-accent: var(--lime); }
+    .level:nth-child(3n) { --card-accent: var(--cyan); }
+    .level:hover, .level:focus-within { border-color: var(--card-accent); animation: pixel-glow .48s steps(3) both; }
+    .level-preview { display: block; width: 100%; aspect-ratio: 1; background: white; object-fit: cover; }
+    .level-copy { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1rem; }
+    .level-category { color: var(--card-accent); font: 700 .85rem ui-monospace, monospace; text-transform: uppercase; }
+    .level-copy h3 { margin: .55rem 0 0; }
+    .level-copy p { margin: .4rem 0 1rem; font-size: 1rem; }
+    .level-action { margin-top: auto; padding: .55rem .85rem; color: #10122c; background: var(--card-accent); font: inherit; font-size: .95rem; font-weight: 750; border: 2px solid #14162e; box-shadow: 3px 3px #0a0b20; cursor: pointer; }
+    .level-action:hover, .level-action:focus-visible { box-shadow: 3px 3px var(--card-accent); }
+    .project-dialog { --accent: #73f9ef; --light: #fff; width: min(90vw, 42rem); max-height: 85svh; overflow: auto; }
+    .project-dialog img { width: 100%; height: auto; display: block; margin-top: .8rem; }
+    .project-dialog dl { line-height: 1.5; }
+    .project-dialog dt { margin-top: .8rem; font-weight: 750; }
+    .project-dialog dd { margin: .2rem 0 0; }
+    .pixel-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: repeating-linear-gradient(90deg, #7775bd12 0 1px, transparent 1px 24px), repeating-linear-gradient(#7775bd12 0 1px, transparent 1px 24px); }
+    .pixel-creature { position: absolute; width: clamp(2.75rem, 6vw, 5rem); height: auto; image-rendering: pixelated; }
+    .spark { top: 1rem; left: 0; animation: pixel-run 4s steps(22, end) 1 both; }
+    .peek { left: 0; top: 49%; animation: pixel-peek 2s steps(4, end) 2 alternate both; }
+    .pulse { right: 1%; bottom: .35rem; animation: pixel-pulse 1s steps(4, end) 4 alternate both; }
+    .pixel-ready .pixel-pending { opacity: 0; }
+    .pixel-ready .pixel-arrived { animation: pixel-in .65s steps(7, end) both; animation-delay: var(--entry-delay, 0ms); }
+    .pixel-ready .pixel-arrived:focus-within { animation: none; }
+    @keyframes pixel-in { from { opacity: 0; clip-path: inset(0 0 100% 0); translate: 0 10px; } to { opacity: 1; clip-path: inset(0); translate: 0 0; } }
+    @keyframes pixel-glow { to { box-shadow: 5px 5px var(--card-accent); } }
+    @keyframes pixel-run { from { transform: translateX(-4rem); } to { transform: translateX(clamp(8rem, 23vw, 22rem)); } }
+    @keyframes pixel-peek { from { transform: translateX(-75%); } to { transform: translateX(-35%); } }
+    @keyframes pixel-pulse { from { filter: drop-shadow(0 0 0 #73f9ef); } to { filter: drop-shadow(0 0 10px #73f9ef); } }
+    @media (max-width: 850px) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .levels { grid-template-columns: minmax(0, 1fr); } .peek { top: 42%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .projects *, .projects *::before, .projects *::after { animation: none !important; transition: none !important; }
+      .pixel-ready .pixel-pending { opacity: 1; }
+    }
     .level-dialog { width: min(90vw, 28rem); padding: 1.5rem; color: var(--light); background: #222426; border: 2px solid var(--accent); border-radius: .75rem; }
     .level-dialog::backdrop { background: #000a; }
     .level-dialog h3 { margin: 0; font: 700 1.3rem ui-monospace, monospace; }
     .level-dialog p { margin: .8rem 0 1.2rem; font-size: 1rem; }
     .level-dialog button { padding: .55rem .85rem; border: 1px solid #ccc; border-radius: .25rem; background: #f2f3ed; color: #151515; font: inherit; cursor: pointer; }
-    @media (max-width: 700px) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .journey { --pin: max(31rem, 88svh); position: relative; margin: 3rem -7vw; }
     .journey.is-animated { min-height: calc(var(--pin) + var(--travel, 0px)); }
@@ -136,26 +171,22 @@
       <form method="dialog"><button type="submit">Voltar à trajetória</button></form>
     </dialog>
     <section class="projects" id="projetos" aria-labelledby="level-heading">
-      <div class="console">
-        <div class="console-bar">PROJETOS</div>
-        <div class="console-body">
-          <h2 id="level-heading" lang="en">Select a level</h2>
-          <ol class="levels">
-          <li><button type="button" class="level" aria-haspopup="dialog"><span class="level-preview" aria-hidden="true"></span><span class="level-label">Nível 01</span></button></li>
-          <li><button type="button" class="level" aria-haspopup="dialog"><span class="level-preview" aria-hidden="true"></span><span class="level-label">Nível 02</span></button></li>
-          <li><button type="button" class="level" aria-haspopup="dialog"><span class="level-preview" aria-hidden="true"></span><span class="level-label">Nível 03</span></button></li>
-          <li><button type="button" class="level" aria-haspopup="dialog"><span class="level-preview" aria-hidden="true"></span><span class="level-label">Nível 04</span></button></li>
-          <li><button type="button" class="level" aria-haspopup="dialog"><span class="level-preview" aria-hidden="true"></span><span class="level-label">Nível 05</span></button></li>
-          <li><button type="button" class="level" aria-haspopup="dialog"><span class="level-preview" aria-hidden="true"></span><span class="level-label">Nível 06</span></button></li>
-          <li><button type="button" class="level" aria-haspopup="dialog"><span class="level-preview" aria-hidden="true"></span><span class="level-label">Nível 07</span></button></li>
-          <li><button type="button" class="level" aria-haspopup="dialog"><span class="level-preview" aria-hidden="true"></span><span class="level-label">Nível 08</span></button></li>
-          </ol>
-        </div>
-      </div>
-      <dialog class="level-dialog" aria-labelledby="selected-level">
+      <div class="pixel-field" aria-hidden="true"></div>
+      <header>
+        <h2 id="level-heading">Projetos</h2>
+        <p>Selecione um nível para explorar os projetos do portfólio.</p>
+      </header>
+      <ol class="levels"></ol>
+      <dialog class="level-dialog project-dialog" aria-labelledby="selected-level">
         <h3 id="selected-level"></h3>
-        <p>Projeto em breve.</p>
-        <form method="dialog"><button type="submit">Voltar aos níveis</button></form>
+        <p class="project-summary"></p>
+        <div class="project-photos"></div>
+        <dl>
+          <dt>Objetivo</dt><dd data-field="objective"></dd>
+          <dt>Processo</dt><dd data-field="process"></dd>
+          <dt>Resultados</dt><dd data-field="results"></dd>
+        </dl>
+        <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
       </dialog>
     </section>
     <a href="#inicio">Voltar ao início</a>
