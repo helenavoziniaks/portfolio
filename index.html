@@ -290,6 +290,25 @@
     .document-copy a { color: var(--ink); margin: 0; }
     @media(max-width:650px) { .document-shelf { grid-template-columns: 1fr; } .documents-head { grid-template-columns: 1fr; } .first-stage { min-height: 7rem; } .first-model { width: 10rem; } }
     @media(prefers-reduced-motion:reduce) { .first-model { transition: none; } }
+
+    .presentation-figure { position: relative; isolation: isolate; margin: 0; justify-self: center; width: 100%; }
+    .presentation-figure::before {
+      content: ""; position: absolute; inset: 12% 4% 8%; z-index: -1; border-radius: 50%;
+      background: radial-gradient(ellipse, #719fb743, #59748f12 58%, transparent 72%);
+    }
+    .presentation-figure img { margin: auto; }
+    @media (prefers-reduced-motion: no-preference) {
+      .presentation-visible h2 { animation: present-title .72s cubic-bezier(.2,.72,.22,1) both; }
+      .presentation-visible .presentation-copy > p { animation: present-copy .65s ease-out .12s both; }
+      .presentation-visible .presentation-copy > p + p { animation-delay: .22s; }
+      .presentation-visible .presentation-figure { animation: present-portrait .9s cubic-bezier(.18,.76,.24,1) both; }
+      .presentation-figure img { transform: perspective(1000px) rotateY(var(--present-yaw, 0deg)) rotateX(var(--present-pitch, 0deg)); transition: transform .25s ease-out; }
+      @keyframes present-title { from { clip-path: inset(0 0 100%); transform: translateY(.32em); } to { clip-path: inset(-10%); transform: none; } }
+      @keyframes present-copy { from { opacity: 0; transform: translateY(.8rem); } to { opacity: 1; transform: none; } }
+      @keyframes present-portrait { from { opacity: 0; translate: 0 1.5rem; scale: .95; } to { opacity: 1; translate: 0; scale: 1; } }
+    }
+    .document-cover img { padding: clamp(.75rem, 2vw, 1.5rem); background: radial-gradient(ellipse at 50% 45%, #f2f4dc, #c1d8ba); }
+    .document-cover.biobuzz img { background: radial-gradient(ellipse at 50% 45%, #44594b, #203436); }
   </style>
 </head>
 <body>
@@ -306,8 +325,8 @@
   </header>
   <main id="portfolio" tabindex="-1">
     <section class="trajectory-intro" aria-labelledby="trajectory-title">
-      <div>
-        <h2 id="trajectory-title">Minha trajetória</h2>
+      <div class="presentation-copy">
+        <h2 id="trajectory-title">Apresentação</h2>
         <p>Me chamo Helena Voziniak, sou estudante do ensino médio e gosto de transformar ideias em projetos. Minha trajetória passa pelo voleibol, pelo trabalho voluntário e pela robótica, onde encontrei espaço para criar, trabalhar em equipe e assumir novos desafios.</p>
         <p>Role para acompanhar os momentos que marcaram esse caminho, dos primeiros passos na escola aos projetos e competições de robótica.</p>
         <dl class="impact-counts" aria-label="Indicadores de impacto">
@@ -317,7 +336,7 @@
         <small class="impact-counts-note">Valores de teste</small>
         <a class="trajectory-cta" href="#marcos">Explorar minha trajetória <span aria-hidden="true">↓</span></a>
       </div>
-      <img class="trajectory-portrait" src="./mascote.png?v=9ddc5f20b73f" alt="Mascote 3D da Helena" decoding="async">
+      <figure class="presentation-figure"><img class="trajectory-portrait" src="./mascote.png?v=9ddc5f20b73f" alt="Mascote 3D da Helena" decoding="async"></figure>
     </section>
     <section class="journey" id="marcos" tabindex="-1" aria-label="Galeria da trajetória">
       <div class="journey-window">
@@ -365,14 +384,14 @@
       </header>
       <div class="document-shelf">
         <article class="document-cover decode">
-          <img loading="lazy" src="https://ftc-resources.firstinspires.org/ftc/archive/2026/game/cm-html/DECODE_Competition_Manual_TU32_files/image020.png" alt="Vista da arena DECODE no manual da FIRST">
+          <img loading="lazy" src="./assets/decode.png" alt="Logo DECODE apresentada pela RTX">
           <div class="document-copy"><p>FTC · 2025–2026</p><h3>Portfólio DECODE</h3>
             <details><summary>Explorar temporada</summary><p>A arqueologia inspira a arena. Os robôs coletam artefatos verdes e roxos e tentam organizá-los na sequência indicada pelo obelisco.</p>
             <a href="https://ftc-resources.firstinspires.org/ftc/archive/2026/game/cm-html/DECODE_Competition_Manual_TU32.htm">Consultar o manual da FIRST</a></details>
           </div>
         </article>
         <article class="document-cover biobuzz">
-          <img loading="lazy" src="https://static.portaldaindustria.com.br/portaldaindustria/noticias/media/imagem_plugin/capturadetela_42kNAC6.jpg" alt="Ilustração de BIOBUZZ reproduzida do manual da FTC pela Agência de Notícias da Indústria">
+          <img loading="lazy" src="./assets/biobuzz.png" alt="Logo BIOBUZZ da FIRST Tech Challenge apresentada pela RTX">
           <div class="document-copy"><p>FTC · 2026–2027</p><h3>Portfólio BIOBUZZ</h3>
             <details><summary>Explorar temporada</summary><p>A arena funciona como uma colmeia. As alianças coletam pólen e néctar, inclinam as colmeias e disputam espaço nas flores na etapa final da partida.</p>
             <a href="https://noticias.portaldaindustria.com.br/noticias/robotica/conheca-o-desafio-da-biobuzz-nova-temporada-da-first-tech-challenge/">Conhecer o desafio com o SESI</a></details>
@@ -907,6 +926,27 @@
     emblemStage.addEventListener('pointerleave', tiltOnScroll);
     addEventListener('scroll', tiltOnScroll, { passive: true });
     tiltOnScroll();
+
+    const presentation = document.querySelector('.trajectory-intro');
+    const portrait = presentation.querySelector('.presentation-figure');
+    if ('IntersectionObserver' in window) {
+      const enterPresentation = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        presentation.classList.add('presentation-visible');
+        enterPresentation.disconnect();
+      }, { threshold: .08 });
+      enterPresentation.observe(presentation);
+    }
+    portrait.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || motionPreference.matches) return;
+      const bounds = portrait.getBoundingClientRect();
+      portrait.style.setProperty('--present-yaw', ((event.clientX - bounds.left) / bounds.width * 8 - 4) + 'deg');
+      portrait.style.setProperty('--present-pitch', (3 - (event.clientY - bounds.top) / bounds.height * 6) + 'deg');
+    });
+    portrait.addEventListener('pointerleave', () => {
+      portrait.style.removeProperty('--present-yaw');
+      portrait.style.removeProperty('--present-pitch');
+    });
   </script>
 </body>
 </html>
