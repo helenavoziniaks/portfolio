@@ -230,6 +230,27 @@
     .impact-count dd { margin: 0; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
     .impact-counts-note { display: block; color: #bbb; font-size: .78rem; margin-bottom: .4rem; }
     .impact-reader { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .moment { width: clamp(14rem, var(--card-width, 27vw), 33rem); }
+    .moment:nth-child(n) {
+      translate: 0 clamp(-8svh, var(--card-offset, 0px), 8svh);
+      rotate: var(--card-angle, 0deg);
+    }
+    .moment button {
+      height: clamp(17rem, var(--card-height, 48svh), 29rem);
+      transform: translateY(var(--card-float, 0px));
+      transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+    }
+    .journey.is-animated .moment button { transition-property: box-shadow, border-color; }
+    .moment:hover, .moment:focus-within { position: relative; z-index: 2; }
+    .moment button:hover, .moment button:focus-visible { transform: translateY(calc(var(--card-float, 0px) - .45rem)); }
+    @media (max-width: 600px) {
+      .moment { width: clamp(13rem, var(--card-width-mobile, 66vw), 20rem); }
+      .moment:nth-child(n) { translate: 0 clamp(-5svh, var(--card-offset, 0px), 5svh); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .moment button, .moment button:hover, .moment button:focus-visible { transform: none; transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -415,9 +436,24 @@
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     let travel = 0;
 
-    for (const chapter of chapters) {
+    // Largura, altura, deslocamento e inclinação de cada cartão na ordem da trajetória.
+    const cardLayouts = [
+      [23, 48, -8, -1.5], [32, 54, 4, .7], [22, 43, 8, 1.5],
+      [38, 55, -4, -1], [24, 50, 6, 1.2], [28, 43, -7, -.7],
+      [40, 55, 0, 0], [24, 49, 8, 1], [32, 52, -6, -1.2],
+      [23, 44, 3, .6], [34, 50, -4, -.7],
+    ];
+    const floatingCards = [];
+    for (const [index, chapter] of chapters.entries()) {
       const moment = document.createElement('article');
       moment.className = 'moment';
+      const [width, height, offset, angle] = cardLayouts[index % cardLayouts.length];
+      moment.style.setProperty('--card-width', width + 'vw');
+      moment.style.setProperty('--card-width-mobile', (width + 38) + 'vw');
+      moment.style.setProperty('--card-height', height + 'svh');
+      moment.style.setProperty('--card-offset', offset + 'svh');
+      moment.style.setProperty('--card-angle', angle + 'deg');
+      floatingCards.push(moment);
       moment.classList.toggle('moment-robotics', chapter.robotics);
       moment.classList.toggle('moment-brazil', chapter.brazil);
       const button = document.createElement('button');
@@ -471,6 +507,13 @@
         ? Math.max(0, Math.min(travel, -journey.getBoundingClientRect().top))
         : 0;
       rail.style.setProperty('--rail-x', -offset + 'px');
+      const animated = journey.classList.contains('is-animated');
+      floatingCards.forEach((card, index) => {
+        const phase = offset / (92 + (index % 4) * 29);
+        const amplitude = 9 + (index % 3) * 4;
+        const lift = animated ? Math.sin(phase + index * 1.7) * amplitude : 0;
+        card.style.setProperty('--card-float', lift.toFixed(1) + 'px');
+      });
       const position = journey.classList.contains('is-animated') ? offset : journeyWindow.scrollLeft;
       const bounds = journey.getBoundingClientRect();
       const start = rail.querySelector('.moment-robotics').offsetLeft;
