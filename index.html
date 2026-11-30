@@ -284,16 +284,98 @@
 
     render();
 
-    const levels = document.querySelector('.levels');
-    const levelDialog = document.querySelector('.level-dialog');
-    const selectedLevel = document.getElementById('selected-level');
+    const projectSection = document.querySelector('.projects');
+    const projectList = projectSection.querySelector('.levels');
+    const projectDialog = projectSection.querySelector('dialog');
+    // Preencha os oito registros com os dados e as fotos { src, alt } de cada projeto.
+    const projects = Array.from({ length: 8 }, (_, index) => ({
+      title: 'Nível ' + String(index + 1).padStart(2, '0'),
+      category: '',
+      summary: 'Projeto em breve.',
+      photos: [],
+      objective: '',
+      process: '',
+      results: '',
+    }));
 
-    levels.addEventListener('click', (event) => {
-      const level = event.target.closest('.level');
-      if (!level) return;
-      selectedLevel.textContent = level.querySelector('.level-label').textContent;
-      levelDialog.showModal();
-    });
+    function projectImage(photo) {
+      const image = document.createElement('img');
+      image.src = photo.src;
+      image.alt = photo.alt;
+      image.loading = 'lazy';
+      return image;
+    }
+
+    for (const project of projects) {
+      const card = document.createElement('li');
+      card.className = 'level';
+      const cover = project.photos.length ? projectImage(project.photos[0]) : document.createElement('div');
+      cover.className = 'level-preview';
+      const copy = document.createElement('div');
+      copy.className = 'level-copy';
+      copy.innerHTML = '<span class="level-category"></span><h3></h3><p></p><button class="level-action" type="button" aria-haspopup="dialog">Ver projeto</button>';
+      const category = copy.querySelector('span');
+      category.textContent = project.category;
+      category.hidden = !project.category;
+      copy.querySelector('h3').textContent = project.title;
+      copy.querySelector('p').textContent = project.summary;
+      const action = copy.querySelector('button');
+      action.setAttribute('aria-label', 'Ver projeto: ' + project.title);
+      action.addEventListener('click', () => {
+        projectDialog.querySelector('h3').textContent = project.title;
+        projectDialog.querySelector('.project-summary').textContent = project.summary;
+        projectDialog.querySelector('.project-photos').replaceChildren(...project.photos.map(projectImage));
+        for (const field of projectDialog.querySelectorAll('[data-field]')) {
+          field.textContent = project[field.dataset.field] || 'A preencher.';
+        }
+        projectDialog.showModal();
+      });
+      card.append(cover, copy);
+      projectList.append(card);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        let order = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.style.setProperty('--entry-delay', order * 85 + 'ms');
+          entry.target.classList.replace('pixel-pending', 'pixel-arrived');
+          observer.unobserve(entry.target);
+          order++;
+        }
+      }, { threshold: .14 });
+      projectSection.classList.add('pixel-ready');
+      for (const element of projectSection.querySelectorAll('header, .level')) {
+        element.classList.add('pixel-pending');
+        element.addEventListener('focusin', () => {
+          element.classList.remove('pixel-pending');
+          observer.unobserve(element);
+        }, { once: true });
+        observer.observe(element);
+      }
+    }
+
+    const pixelField = projectSection.querySelector('.pixel-field');
+    const sprites = [
+      ['spark', '#ffe760', ['..1..1..','..1..1..','..1111..','..10101.','..11111.','...111.1','..11111.','..1...1.']],
+      ['peek', '#c6fc72', ['.11..11.','.111111.','..1111..','.101011.','.111111.','..1111..','..11111.','...1.1..']],
+      ['pulse', '#73f9ef', ['...1....','..111...','...1....','..111...','.10101..','.11111..','..1111..','..1..1..']],
+    ];
+    for (const [name, color, pixels] of sprites) {
+      const sprite = document.createElement('canvas');
+      sprite.className = 'pixel-creature ' + name;
+      sprite.width = 8;
+      sprite.height = 8;
+      const ink = sprite.getContext('2d');
+      if (!ink) continue;
+      pixels.forEach((row, y) => [...row].forEach((pixel, x) => {
+        if (pixel === '.') return;
+        ink.fillStyle = pixel === '1' ? color : '#15162f';
+        ink.fillRect(x, y, 1, 1);
+      }));
+      pixelField.append(sprite);
+    }
   </script>
 </body>
 </html>
