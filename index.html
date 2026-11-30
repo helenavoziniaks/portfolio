@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfólio pessoal de Helena Voziniak.">
   <title>Helena Voziniak</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
   <style>
     * { box-sizing: border-box }
     html { color-scheme: dark; background: #0b0b0b; color: #f4f4f4; font-family: system-ui, sans-serif }
@@ -167,6 +168,37 @@
     .journey-dialog.is-brazil { --accent: #ffe36b; background: linear-gradient(150deg, #005739, #15336d); }
     .robotics-theme .projects { background: radial-gradient(ellipse at 50% 0%, #124669, transparent 65%), #09182d; border-color: #2d6484; }
     @media (prefers-reduced-motion: reduce) { body, .journey-window, .circuit { transition: none; } }
+
+    .projects, .robotics-theme .projects {
+      background: radial-gradient(ellipse at 50% 18%, #252557 0, transparent 68%), #0a0b23;
+      border-color: #55518b; font: clamp(.62rem, 1.1vw, .77rem)/1.85 "Press Start 2P", monospace;
+    }
+    .projects h2 { font: inherit; font-size: clamp(1.35rem, 5.7vw, 3.6rem); letter-spacing: 0; }
+    .projects header p, .level-copy p, .project-dialog p { font-size: inherit; }
+    .level-category, .project-dialog h3, .level-action { font: inherit; }
+    .project-dialog h3 { font-size: 1rem; }
+    .pixel-field {
+      opacity: .86; background-color: #0a0a251f; background-size: 24px 24px;
+      background-image: linear-gradient(#a3a5f220 1px, transparent 1px), linear-gradient(90deg, #a3a5f220 1px, transparent 1px);
+    }
+    .tetromino {
+      --cell: clamp(10px, 1.7vw, 24px); position: absolute; left: var(--lane); top: var(--height);
+      width: calc(4 * var(--cell)); height: calc(4 * var(--cell)); opacity: .7;
+      animation: block-drop var(--duration) steps(28, end) var(--delay) infinite;
+    }
+    .tetromino i {
+      position: absolute; left: calc(var(--x) * var(--cell)); top: calc(var(--y) * var(--cell));
+      width: var(--cell); height: var(--cell); background: var(--piece);
+      box-shadow: inset 2px 2px #ffffff75, inset -3px -3px #0006; border: 1px solid #141638;
+    }
+    @keyframes block-drop { from { translate: 0 -6rem; } to { translate: 0 34rem; } }
+    .projects-charmander {
+      position: absolute; right: 1%; bottom: .55rem; width: clamp(3.2rem, 6vw, 5.5rem);
+      aspect-ratio: 1; object-fit: contain; image-rendering: pixelated;
+    }
+    .project-motion-toggle { position: relative; display: block; margin: 1rem auto 0; padding: .65rem .8rem; border: 1px solid #aaa5ed; background: #181833; color: #eceaff; cursor: pointer; font: inherit; }
+    .projects.is-paused .tetromino { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) { .tetromino { animation: none; } }
   </style>
 </head>
 <body>
@@ -198,10 +230,12 @@
     </dialog>
     <section class="projects" id="projetos" aria-labelledby="level-heading">
       <div class="pixel-field" aria-hidden="true"></div>
+      <img class="projects-charmander" src="https://play.pokemonshowdown.com/sprites/gen5/charmander.png" width="88" height="88" loading="lazy" alt="Charmander em pixel art">
       <header>
         <h2 id="level-heading">Projetos</h2>
         <p>Selecione um nível para explorar os projetos do portfólio.</p>
       </header>
+      <button class="project-motion-toggle" type="button" hidden>Pausar animações</button>
       <ol class="levels"></ol>
       <dialog class="level-dialog project-dialog" aria-labelledby="selected-level">
         <h3 id="selected-level"></h3>
@@ -480,25 +514,53 @@
     }
 
     const pixelField = projectSection.querySelector('.pixel-field');
-    const sprites = [
-      ['spark', '#ffe760', ['..1..1..','..1..1..','..1111..','..10101.','..11111.','...111.1','..11111.','..1...1.']],
-      ['peek', '#c6fc72', ['.11..11.','.111111.','..1111..','.101011.','.111111.','..1111..','..11111.','...1.1..']],
-      ['pulse', '#73f9ef', ['...1....','..111...','...1....','..111...','.10101..','.11111..','..1111..','..1..1..']],
+    const pieces = [
+      ['3%', '8%', '#65e7fb', 8, -2, [[0,0],[0,1],[0,2],[0,3]]],
+      ['91%', '12%', '#ffd853', 9, -4, [[0,0],[1,0],[0,1],[1,1]]],
+      ['1%', '46%', '#bd81ff', 7, -2, [[0,0],[1,0],[2,0],[1,1]]],
+      ['94%', '58%', '#8bf070', 10, -5, [[1,0],[2,0],[0,1],[1,1]]],
+      ['8%', '72%', '#ff9459', 8, -3, [[0,0],[0,1],[0,2],[1,2]]],
+      ['85%', '80%', '#638bff', 11, -3, [[1,0],[1,1],[1,2],[0,2]]],
     ];
-    for (const [name, color, pixels] of sprites) {
-      const sprite = document.createElement('canvas');
-      sprite.className = 'pixel-creature ' + name;
-      sprite.width = 8;
-      sprite.height = 8;
-      const ink = sprite.getContext('2d');
-      if (!ink) continue;
-      pixels.forEach((row, y) => [...row].forEach((pixel, x) => {
-        if (pixel === '.') return;
-        ink.fillStyle = pixel === '1' ? color : '#15162f';
-        ink.fillRect(x, y, 1, 1);
-      }));
-      pixelField.append(sprite);
+    for (const [lane, height, color, duration, delay, cells] of pieces) {
+      const piece = document.createElement('span');
+      piece.className = 'tetromino';
+      for (const [key, value] of Object.entries({ lane, height, piece: color, duration: duration + 's', delay: delay + 's' })) {
+        piece.style.setProperty('--' + key, value);
+      }
+      for (const [x, y] of cells) {
+        const cell = document.createElement('i');
+        cell.style.setProperty('--x', x);
+        cell.style.setProperty('--y', y);
+        piece.append(cell);
+      }
+      pixelField.append(piece);
     }
+
+    const charmander = projectSection.querySelector('.projects-charmander');
+    const staticSprite = charmander.getAttribute('src');
+    const animatedSprite = 'https://play.pokemonshowdown.com/sprites/gen5ani/charmander.gif';
+    const motionToggle = projectSection.querySelector('.project-motion-toggle');
+    let motionPaused = false;
+
+    function syncProjectMotion() {
+      const stopped = motionPaused || motionPreference.matches;
+      projectSection.classList.toggle('is-paused', stopped);
+      const source = stopped ? staticSprite : animatedSprite;
+      if (charmander.getAttribute('src') !== source) charmander.src = source;
+      motionToggle.hidden = motionPreference.matches;
+      motionToggle.textContent = motionPaused ? 'Ativar animações' : 'Pausar animações';
+    }
+
+    charmander.addEventListener('error', () => {
+      if (charmander.getAttribute('src') !== staticSprite) charmander.src = staticSprite;
+    });
+    motionToggle.addEventListener('click', () => {
+      motionPaused = !motionPaused;
+      syncProjectMotion();
+    });
+    motionPreference.addEventListener('change', syncProjectMotion);
+    syncProjectMotion();
   </script>
 </body>
 </html>
