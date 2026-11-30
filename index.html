@@ -251,6 +251,40 @@
     @media (prefers-reduced-motion: reduce) {
       .moment button, .moment button:hover, .moment button:focus-visible { transform: none; transition: none; }
     }
+
+    .helena-mascot { display: block; width: min(100%, 19rem); padding: 0; border: 0; background: none; cursor: pointer; justify-self: center; }
+    .helena-mascot:focus-visible { border-radius: 1rem; }
+    .helena-pose { display: block; position: relative; transform-origin: 50% 90%; transition: transform .45s cubic-bezier(.2,.75,.25,1.15); }
+    .helena-pose img { display: block; width: 100%; height: auto; filter: drop-shadow(0 .7rem 1rem #0008); }
+    .helena-mascot--cover { position: absolute; right: 5%; bottom: 9%; width: min(32vw, 25svh + 6rem); z-index: 1; }
+    .cover .title, .cover .look, .cover .label { z-index: 2; pointer-events: auto; }
+    .cover .title { width: fit-content; pointer-events: none; }
+    .helena-mascot--trajectory { margin-inline: auto; }
+    .helena-mascot--projects { width: clamp(5.2rem, 12vw, 9rem); margin: .8rem auto 0; position: relative; }
+    .helena-mascot--projects .helena-pose { transform: rotate(5deg); }
+    .helena-mascot[data-mood="curious"] .helena-pose { transform: rotate(6deg) translateX(.25rem); }
+    .helena-mascot[data-mood="surprised"] .helena-pose { transform: rotate(-5deg) translateY(-.5rem) scale(1.035); }
+    .helena-face { position: absolute; inset: 0; pointer-events: none; }
+    .helena-eye { position: absolute; top: 16.2%; width: 10%; height: 4%; border-radius: 50%; background: linear-gradient(#dfa16e, #c88057); border-bottom: .16rem solid #583021; opacity: 0; transform: scaleY(.1); }
+    .helena-eye--left { left: 40.5%; rotate: -9deg; }
+    .helena-eye--right { left: 57.8%; top: 15.6%; width: 8.4%; rotate: -14deg; }
+    .helena-mouth { position: absolute; left: 52.2%; top: 22.6%; width: 8.4%; height: 2.05%; opacity: 0; border-radius: 50%; background: #642d2b; box-shadow: inset 0 -.25em #bd7063; }
+    .helena-mascot.is-blinking .helena-eye { animation: helena-blink .34s ease both; }
+    .helena-mascot[data-mood="wink"] .helena-eye--left { opacity: 1; transform: scaleY(.82); }
+    .helena-mascot[data-mood="surprised"] .helena-mouth { opacity: 1; }
+    .helena-mascot[data-mood="wink"] .helena-pose { animation: helena-bow .55s ease both; }
+    @keyframes helena-blink { 40%, 60% { opacity: 1; transform: scaleY(1); } }
+    @keyframes helena-bow { 45% { transform: translateY(.35rem) rotate(-7deg) scale(.98); } }
+    @media (max-width: 650px) {
+      .helena-mascot--cover { width: min(46vw, 26svh); bottom: 43%; right: 5%; }
+      .helena-mascot--trajectory { width: min(60%, 14rem); }
+      .helena-eye { border-bottom-width: 1px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .helena-pose { transition: none; }
+      .helena-mascot[data-mood] .helena-pose, .helena-mascot.is-blinking .helena-eye { animation: none; transform: none; }
+      .helena-mascot[data-mood="wink"] .helena-eye--left { transform: scaleY(.82); }
+    }
   </style>
 </head>
 <body>
@@ -259,6 +293,14 @@
       <div class="cover">
         <div class="label">Portfólio pessoal</div>
         <div class="wordmark" aria-hidden="true"><span></span><span></span></div>
+      <button class="helena-mascot helena-mascot--cover" type="button" data-mood="smile" aria-label="Interagir com a mascote da Helena na abertura">
+        <span class="helena-pose">
+          <img src="./mascote.png" width="1024" height="1536" alt="" fetchpriority="high">
+          <span class="helena-face" aria-hidden="true">
+            <i class="helena-eye helena-eye--left"></i><i class="helena-eye helena-eye--right"></i><i class="helena-mouth"></i>
+          </span>
+        </span>
+      </button>
         <h1 class="title"><span>Helena</span><span>Voziniak</span></h1>
         <a class="look" href="#portfolio">Role para conhecer</a>
       </div>
@@ -278,7 +320,14 @@
         <small class="impact-counts-note">Valores de teste</small>
         <a class="trajectory-cta" href="#marcos">Explorar minha trajetória <span aria-hidden="true">↓</span></a>
       </div>
-      <img class="trajectory-mascot" src="./mascote.png" width="1024" height="1536" alt="Mascote 3D da Helena" hidden>
+      <button class="helena-mascot helena-mascot--trajectory" type="button" data-mood="smile" aria-label="Interagir com a mascote da Helena na trajetória">
+        <span class="helena-pose">
+          <img src="./mascote.png" width="1024" height="1536" alt="" loading="lazy">
+          <span class="helena-face" aria-hidden="true">
+            <i class="helena-eye helena-eye--left"></i><i class="helena-eye helena-eye--right"></i><i class="helena-mouth"></i>
+          </span>
+        </span>
+      </button>
     </section>
     <section class="journey" id="marcos" tabindex="-1" aria-label="Galeria da trajetória">
       <div class="journey-window">
@@ -299,6 +348,14 @@
       <header>
         <h2 id="level-heading">Projetos</h2>
         <p>Selecione um nível para explorar os projetos do portfólio.</p>
+      <button class="helena-mascot helena-mascot--projects" type="button" data-mood="curious" aria-label="Interagir com a mascote da Helena nos projetos">
+        <span class="helena-pose">
+          <img src="./mascote.png" width="1024" height="1536" alt="" loading="lazy">
+          <span class="helena-face" aria-hidden="true">
+            <i class="helena-eye helena-eye--left"></i><i class="helena-eye helena-eye--right"></i><i class="helena-mouth"></i>
+          </span>
+        </span>
+      </button>
       </header>
       <button class="project-motion-toggle" type="button" hidden>Pausar animações</button>
       <ol class="levels"></ol>
@@ -653,10 +710,35 @@
     motionPreference.addEventListener('change', syncProjectMotion);
     syncProjectMotion();
 
-    const mascot = document.querySelector('.trajectory-mascot');
-    const showMascot = () => { mascot.hidden = false; };
-    mascot.addEventListener('load', showMascot, { once: true });
-    if (mascot.complete && mascot.naturalWidth) showMascot();
+    for (const character of document.querySelectorAll('.helena-mascot')) {
+      const restingMood = character.dataset.mood;
+      let reactionTimer;
+      let blinkTimer;
+
+      function blink() {
+        character.classList.remove('is-blinking');
+        if (!motionPreference.matches) {
+          requestAnimationFrame(() => character.classList.add('is-blinking'));
+        }
+      }
+
+      function react(mood) {
+        clearTimeout(reactionTimer);
+        character.dataset.mood = mood;
+        reactionTimer = setTimeout(() => { character.dataset.mood = restingMood; }, 950);
+      }
+
+      character.addEventListener('pointerenter', () => blink());
+      character.addEventListener('click', () => react(restingMood === 'curious' ? 'surprised' : 'wink'));
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          clearTimeout(blinkTimer);
+          if (!entry.isIntersecting || motionPreference.matches) return;
+          blinkTimer = setTimeout(blink, 480);
+        }, { threshold: .45 });
+        observer.observe(character);
+      }
+    }
 
     const walkway = projectSection.querySelector('.charmander-walkway');
     const charmanderButton = walkway.querySelector('button');
