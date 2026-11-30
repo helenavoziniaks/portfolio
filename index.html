@@ -262,6 +262,34 @@
     }
 
 
+
+    .documents { margin: 0 -7vw; padding: clamp(3rem, 8vw, 7rem) 7vw; background: radial-gradient(ellipse at 78% 10%, #263743, transparent 42%), #10171c; }
+    .documents-head, .document-shelf { max-width: 72rem; margin-inline: auto; }
+    .documents-head { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: 1rem; }
+    .documents h2 { font-size: clamp(2.4rem, 7.6vw, 6.4rem); }
+    .documents-program, .document-copy > p { color: #a9c3cb; font: 700 .875rem ui-monospace, monospace; letter-spacing: .09em; }
+    .first-stage { display: grid; place-items: center; min-height: 12rem; perspective: 650px; }
+    .first-model { position: relative; width: min(25vw, 17rem); aspect-ratio: 2; transform-style: preserve-3d; transform: rotateX(var(--pitch, 9deg)) rotateY(var(--yaw, -15deg)); transition: transform .3s ease-out; }
+    .first-model i, .first-model b { position: absolute; display: block; transform-style: preserve-3d; }
+    .first-triangle { width: 54%; height: 92%; left: 0; top: -5%; transform: rotate(-10deg) translateZ(5px); --paint: #f04545; --side: #882724; }
+    .first-ring { width: 50%; height: 75%; left: 28%; top: 28%; transform: rotate(-26deg); --paint: #f4f6f5; --side: #a0adb4; }
+    .first-square { width: 42%; aspect-ratio: 1; right: 0; top: 8%; transform: rotate(38deg) translateZ(-5px); --paint: #348ce6; --side: #245389; }
+    .first-model b { inset: 0; background: var(--side); transform: translateZ(var(--z)); }
+    .first-model b:last-child { background: var(--paint); }
+    .first-triangle b { clip-path: polygon(50% 0,100% 100%,0 100%,50% 0,50% 31%,22% 87%,78% 87%,50% 31%); }
+    .first-ring b { border-radius: 50%; mask: radial-gradient(ellipse, transparent 48%, black 50%); }
+    .first-square b { clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 0,16% 16%,16% 84%,84% 84%,84% 16%,16% 16%); }
+    .document-shelf { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,3vw,2.5rem); align-items: start; margin-top: 2rem; }
+    .document-cover { --ink: #b7e791; overflow: hidden; border: 1px solid #ffffff35; border-top: 4px solid var(--ink); border-radius: .65rem; background: #19232a; }
+    .document-cover.biobuzz { --ink: #ffce66; }
+    .document-cover img { display: block; width: 100%; height: clamp(12rem,23vw,18rem); object-fit: contain; background: #eaeee9; }
+    .document-copy { padding: clamp(1rem,3vw,2rem); }
+    .document-copy > p { margin: 0; color: var(--ink); }
+    .document-copy h3 { margin: .55rem 0 1.3rem; font-size: clamp(1.5rem,3.5vw,2.6rem); letter-spacing: -.05em; }
+    .document-copy summary { border-top: 1px solid #ffffff30; padding-top: .8rem; cursor: pointer; font-weight: 700; }
+    .document-copy a { color: var(--ink); margin: 0; }
+    @media(max-width:650px) { .document-shelf { grid-template-columns: 1fr; } .documents-head { grid-template-columns: 1fr; } .first-stage { min-height: 7rem; } .first-model { width: 10rem; } }
+    @media(prefers-reduced-motion:reduce) { .first-model { transition: none; } }
   </style>
 </head>
 <body>
@@ -325,6 +353,32 @@
         </dl>
         <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
       </dialog>
+    </section>
+    <section id="documentos" class="documents" aria-labelledby="documents-title">
+      <header class="documents-head">
+        <div><p class="documents-program">FIRST Tech Challenge</p>
+          <h2 id="documents-title">Documentos<br>desenvolvidos</h2>
+        </div>
+        <div class="first-stage" role="img" aria-label="Símbolo da FIRST em relevo: triângulo vermelho, círculo branco e quadrado azul entrelaçados">
+          <div class="first-model" aria-hidden="true"><i class="first-triangle"></i><i class="first-ring"></i><i class="first-square"></i></div>
+        </div>
+      </header>
+      <div class="document-shelf">
+        <article class="document-cover decode">
+          <img loading="lazy" src="https://ftc-resources.firstinspires.org/ftc/archive/2026/game/cm-html/DECODE_Competition_Manual_TU32_files/image020.png" alt="Vista da arena DECODE no manual da FIRST">
+          <div class="document-copy"><p>FTC · 2025–2026</p><h3>Portfólio DECODE</h3>
+            <details><summary>Explorar temporada</summary><p>A arqueologia inspira a arena. Os robôs coletam artefatos verdes e roxos e tentam organizá-los na sequência indicada pelo obelisco.</p>
+            <a href="https://ftc-resources.firstinspires.org/ftc/archive/2026/game/cm-html/DECODE_Competition_Manual_TU32.htm">Consultar o manual da FIRST</a></details>
+          </div>
+        </article>
+        <article class="document-cover biobuzz">
+          <img loading="lazy" src="https://static.portaldaindustria.com.br/portaldaindustria/noticias/media/imagem_plugin/capturadetela_42kNAC6.jpg" alt="Ilustração de BIOBUZZ reproduzida do manual da FTC pela Agência de Notícias da Indústria">
+          <div class="document-copy"><p>FTC · 2026–2027</p><h3>Portfólio BIOBUZZ</h3>
+            <details><summary>Explorar temporada</summary><p>A arena funciona como uma colmeia. As alianças coletam pólen e néctar, inclinam as colmeias e disputam espaço nas flores na etapa final da partida.</p>
+            <a href="https://noticias.portaldaindustria.com.br/noticias/robotica/conheca-o-desafio-da-biobuzz-nova-temporada-da-first-tech-challenge/">Conhecer o desafio com o SESI</a></details>
+          </div>
+        </article>
+      </div>
     </section>
     <a href="#inicio">Voltar ao início</a>
   </main>
@@ -825,6 +879,34 @@
       }, { threshold: .35 });
       impactObserver.observe(impactCounts);
     }
+
+    const emblemStage = document.querySelector('.first-stage');
+    const emblem = emblemStage.querySelector('.first-model');
+    for (const shape of emblem.children) {
+      for (let depth = -8; depth <= 0; depth++) {
+        const layer = document.createElement('b');
+        layer.style.setProperty('--z', depth + 'px');
+        shape.append(layer);
+      }
+    }
+    function turnEmblem(x, y) {
+      if (motionPreference.matches) return;
+      emblem.style.setProperty('--yaw', (x * 35) + 'deg');
+      emblem.style.setProperty('--pitch', (y * -18) + 'deg');
+    }
+    function tiltOnScroll() {
+      const box = emblemStage.getBoundingClientRect();
+      if (box.bottom > 0 && box.top < innerHeight) {
+        turnEmblem(1 - 2 * (box.top + box.height / 2) / innerHeight, -.35);
+      }
+    }
+    emblemStage.addEventListener('pointermove', (event) => {
+      const box = emblemStage.getBoundingClientRect();
+      turnEmblem(2 * (event.clientX - box.left) / box.width - 1, 2 * (event.clientY - box.top) / box.height - 1);
+    });
+    emblemStage.addEventListener('pointerleave', tiltOnScroll);
+    addEventListener('scroll', tiltOnScroll, { passive: true });
+    tiltOnScroll();
   </script>
 </body>
 </html>
