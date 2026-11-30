@@ -199,6 +199,24 @@
     .project-motion-toggle { position: relative; display: block; margin: 1rem auto 0; padding: .65rem .8rem; border: 1px solid #aaa5ed; background: #181833; color: #eceaff; cursor: pointer; font: inherit; }
     .projects.is-paused .tetromino { animation-play-state: paused; }
     @media (prefers-reduced-motion: reduce) { .tetromino { animation: none; } }
+
+    .trajectory-intro { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 20rem); gap: clamp(1rem, 5vw, 5rem); align-items: center; max-width: 76rem; }
+    .trajectory-cta { display: inline-flex; align-items: center; gap: .65rem; padding: .7rem 1rem; border: 1px solid #969696; border-radius: 99px; text-decoration: none; }
+    .trajectory-cta:hover { background: #f4f4f4; color: #111; }
+    .trajectory-cta span { animation: trajectory-cue .8s ease-in-out 4 alternate; }
+    .trajectory-mascot { width: min(100%, 20rem); height: auto; justify-self: center; filter: drop-shadow(0 1rem 2rem #0009); animation: mascot-arrive .65s ease-out both; }
+    @keyframes trajectory-cue { to { transform: translateY(4px); } }
+    @keyframes mascot-arrive { from { opacity: 0; transform: translateY(1rem); } }
+    .charmander-walkway { position: relative; max-width: 68rem; height: 7rem; margin: 2rem auto 0; border-bottom: 2px dashed #7775bd75; }
+    .charmander-button { position: absolute; bottom: .3rem; left: 0; width: 4.5rem; height: 4.5rem; padding: 0; border: 0; background: transparent; cursor: pointer; translate: var(--charmander-x, 0px) var(--charmander-y, 0px); transition: translate .48s steps(7, end); }
+    .charmander-button .projects-charmander { position: static; width: 100%; height: 100%; transform: scaleX(var(--charmander-facing, 1)); }
+    .charmander-button:hover img, .charmander-button:focus-visible img { filter: drop-shadow(0 0 .45rem #ffc26a); }
+    .charmander-button.is-hopping img { animation: charmander-hop .45s steps(4, end); }
+    .charmander-reaction { position: absolute; top: -1rem; left: 0; color: #ffdc83; }
+    .projects.is-paused .charmander-button { transition: none; }
+    @keyframes charmander-hop { 50% { translate: 0 -.7rem; } }
+    @media (max-width: 650px) { .trajectory-intro { grid-template-columns: 1fr; } .trajectory-mascot { width: min(60%, 14rem); } }
+    @media (prefers-reduced-motion: reduce) { .trajectory-cta span, .trajectory-mascot { animation: none; } }
   </style>
 </head>
 <body>
@@ -214,10 +232,16 @@
     </div>
   </header>
   <main id="portfolio" tabindex="-1">
-    <h2>Minha trajetória</h2>
-    <p>Um currículo em formato de portfólio, com um pouco da minha história e dos projetos que já realizei.</p>
-    <p>Role para percorrer a galeria. Selecione um cartão para ver os detalhes.</p>
-    <section class="journey" aria-label="Galeria da trajetória">
+    <section class="trajectory-intro" aria-labelledby="trajectory-title">
+      <div>
+        <h2 id="trajectory-title">Minha trajetória</h2>
+        <p>Me chamo Helena Voziniak, sou estudante do ensino médio e gosto de transformar ideias em projetos. Minha trajetória passa pelo voleibol, pelo trabalho voluntário e pela robótica, onde encontrei espaço para criar, trabalhar em equipe e assumir novos desafios.</p>
+        <p>Role para acompanhar os momentos que marcaram esse caminho, dos primeiros passos na escola aos projetos e competições de robótica.</p>
+        <a class="trajectory-cta" href="#marcos">Explorar minha trajetória <span aria-hidden="true">↓</span></a>
+      </div>
+      <img class="trajectory-mascot" src="assets/mascote-helena.png" width="1024" height="1536" alt="Mascote 3D da Helena" hidden>
+    </section>
+    <section class="journey" id="marcos" tabindex="-1" aria-label="Galeria da trajetória">
       <div class="journey-window">
         <div class="circuit" aria-hidden="true"></div>
         <div class="journey-rail"></div>
@@ -230,7 +254,9 @@
     </dialog>
     <section class="projects" id="projetos" aria-labelledby="level-heading">
       <div class="pixel-field" aria-hidden="true"></div>
-      <img class="projects-charmander" src="https://play.pokemonshowdown.com/sprites/gen5/charmander.png" width="88" height="88" loading="lazy" alt="Charmander em pixel art">
+      <div class="charmander-walkway">
+        <button class="charmander-button" type="button" aria-label="Interagir com Charmander"><img class="projects-charmander" src="https://play.pokemonshowdown.com/sprites/gen5/charmander.png" width="88" height="88" loading="lazy" alt="Charmander em pixel art"><span class="charmander-reaction" aria-hidden="true"></span></button>
+      </div>
       <header>
         <h2 id="level-heading">Projetos</h2>
         <p>Selecione um nível para explorar os projetos do portfólio.</p>
@@ -561,6 +587,54 @@
     });
     motionPreference.addEventListener('change', syncProjectMotion);
     syncProjectMotion();
+
+    const mascot = document.querySelector('.trajectory-mascot');
+    const showMascot = () => { mascot.hidden = false; };
+    mascot.addEventListener('load', showMascot, { once: true });
+    if (mascot.complete && mascot.naturalWidth) showMascot();
+
+    const walkway = projectSection.querySelector('.charmander-walkway');
+    const charmanderButton = walkway.querySelector('button');
+    const reaction = walkway.querySelector('.charmander-reaction');
+    let charmanderPosition = 0;
+    let reactionTimeout;
+
+    function moveCharmander() {
+      if (motionPaused || motionPreference.matches || document.hidden) return;
+      const limit = Math.max(0, walkway.clientWidth - charmanderButton.offsetWidth);
+      const next = Math.round(Math.random() * limit);
+      charmanderButton.style.setProperty('--charmander-facing', next > charmanderPosition ? '-1' : '1');
+      charmanderButton.style.setProperty('--charmander-x', next + 'px');
+      charmanderButton.style.setProperty('--charmander-y', -Math.round(Math.random() * 18) + 'px');
+      charmanderPosition = next;
+    }
+
+    let walkTimer;
+    function scheduleWalk() {
+      walkTimer = setTimeout(() => {
+        moveCharmander();
+        scheduleWalk();
+      }, 1700 + Math.random() * 1800);
+    }
+
+    charmanderButton.addEventListener('click', () => {
+      clearTimeout(walkTimer);
+      clearTimeout(reactionTimeout);
+      reaction.textContent = 'Char!';
+      charmanderButton.classList.remove('is-hopping');
+      if (!motionPaused && !motionPreference.matches) {
+        requestAnimationFrame(() => charmanderButton.classList.add('is-hopping'));
+        moveCharmander();
+      }
+      reactionTimeout = setTimeout(() => { reaction.textContent = ''; }, 1200);
+      scheduleWalk();
+    });
+    new ResizeObserver(() => {
+      const limit = Math.max(0, walkway.clientWidth - charmanderButton.offsetWidth);
+      charmanderPosition = Math.min(charmanderPosition, limit);
+      charmanderButton.style.setProperty('--charmander-x', charmanderPosition + 'px');
+    }).observe(walkway);
+    scheduleWalk();
   </script>
 </body>
 </html>
