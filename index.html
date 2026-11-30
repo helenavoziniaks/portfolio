@@ -202,16 +202,16 @@
     @media (prefers-reduced-motion: reduce) { .tetromino { animation: none; } }
 
     .trajectory-intro {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-      align-items: center; gap: clamp(1.5rem, 5vw, 4rem); max-width: 76rem;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center; gap: clamp(1.5rem, 4vw, 4rem); max-width: 100rem; margin-inline: auto;
     }
     .trajectory-portrait {
-      display: block; width: 100%; max-width: 22rem; height: auto;
+      display: block; width: 100%; height: auto;
       justify-self: center; filter: drop-shadow(0 .8rem 1.4rem #0007);
     }
     @media (max-width: 760px) {
       .trajectory-intro { grid-template-columns: minmax(0, 1fr); }
-      .trajectory-portrait { width: min(72%, 16rem); }
+      .trajectory-portrait { width: min(100%, 90vw); }
     }
     .trajectory-cta { display: inline-flex; align-items: center; gap: .65rem; padding: .7rem 1rem; border: 1px solid #969696; border-radius: 99px; text-decoration: none; }
     .trajectory-cta:hover { background: #f4f4f4; color: #111; }
