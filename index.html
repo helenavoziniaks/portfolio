@@ -223,6 +223,13 @@
     .project-mascot-dock { position: relative; height: 3.5rem; width: 3.5rem; margin: 0 0 .65rem auto; }
     .project-dialog .project-mascot-dock img { width: 100%; height: 100%; margin: 0; object-fit: contain; image-rendering: pixelated; }
     .project-dialog img.charmander-flight { position: fixed; inset: 0 auto auto 0; width: 4.5rem; height: 4.5rem; margin: 0; object-fit: contain; image-rendering: pixelated; pointer-events: none; z-index: 1; }
+
+    .impact-counts { display: flex; gap: clamp(1.5rem, 6vw, 4rem); margin: 1.45rem 0 .6rem; }
+    .impact-count { display: flex; flex-direction: column-reverse; gap: .35rem; }
+    .impact-count dt { color: #ccc; font-size: .95rem; }
+    .impact-count dd { margin: 0; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .impact-counts-note { display: block; color: #bbb; font-size: .78rem; margin-bottom: .4rem; }
+    .impact-reader { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -243,6 +250,11 @@
         <h2 id="trajectory-title">Minha trajetória</h2>
         <p>Me chamo Helena Voziniak, sou estudante do ensino médio e gosto de transformar ideias em projetos. Minha trajetória passa pelo voleibol, pelo trabalho voluntário e pela robótica, onde encontrei espaço para criar, trabalhar em equipe e assumir novos desafios.</p>
         <p>Role para acompanhar os momentos que marcaram esse caminho, dos primeiros passos na escola aos projetos e competições de robótica.</p>
+        <dl class="impact-counts" aria-label="Indicadores de impacto">
+          <div class="impact-count"><dt>Pessoas</dt><dd><span class="impact-value" data-target="100" aria-hidden="true">100</span><span class="impact-reader">100</span></dd></div>
+          <div class="impact-count"><dt>Projetos</dt><dd><span class="impact-value" data-target="100" aria-hidden="true">100</span><span class="impact-reader">100</span></dd></div>
+        </dl>
+        <small class="impact-counts-note">Valores de teste</small>
         <a class="trajectory-cta" href="#marcos">Explorar minha trajetória <span aria-hidden="true">↓</span></a>
       </div>
       <img class="trajectory-mascot" src="assets/mascote-helena.png" width="1024" height="1536" alt="Mascote 3D da Helena" hidden>
@@ -695,6 +707,26 @@
       }
       reactionTimeout = setTimeout(() => { reaction.textContent = ''; }, 1200);
     });
+
+    const impactCounts = document.querySelector('.impact-counts');
+    if ('IntersectionObserver' in window && !motionPreference.matches) {
+      const values = [...impactCounts.querySelectorAll('.impact-value')];
+      values.forEach(value => { value.textContent = '0'; });
+      const impactObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        impactObserver.disconnect();
+        const started = performance.now();
+        function countUp(now) {
+          const progress = motionPreference.matches ? 1 : Math.min(1, (now - started) / 1200);
+          for (const value of values) {
+            value.textContent = Math.round(Number(value.dataset.target) * (1 - (1 - progress) ** 3));
+          }
+          if (progress < 1) requestAnimationFrame(countUp);
+        }
+        requestAnimationFrame(countUp);
+      }, { threshold: .35 });
+      impactObserver.observe(impactCounts);
+    }
   </script>
 </body>
 </html>
