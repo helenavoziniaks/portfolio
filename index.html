@@ -217,6 +217,12 @@
     @keyframes charmander-hop { 50% { translate: 0 -.7rem; } }
     @media (max-width: 650px) { .trajectory-intro { grid-template-columns: 1fr; } .trajectory-mascot { width: min(60%, 14rem); } }
     @media (prefers-reduced-motion: reduce) { .trajectory-cta span, .trajectory-mascot { animation: none; } }
+
+    .charmander-button.is-following { z-index: 2; transition: translate .24s steps(7, end); }
+    .charmander-button.is-in-project { visibility: hidden; }
+    .project-mascot-dock { position: relative; height: 3.5rem; width: 3.5rem; margin: 0 0 .65rem auto; }
+    .project-dialog .project-mascot-dock img { width: 100%; height: 100%; margin: 0; object-fit: contain; image-rendering: pixelated; }
+    .project-dialog img.charmander-flight { position: fixed; inset: 0 auto auto 0; width: 4.5rem; height: 4.5rem; margin: 0; object-fit: contain; image-rendering: pixelated; pointer-events: none; z-index: 1; }
   </style>
 </head>
 <body>
@@ -264,6 +270,7 @@
       <button class="project-motion-toggle" type="button" hidden>Pausar animações</button>
       <ol class="levels"></ol>
       <dialog class="level-dialog project-dialog" aria-labelledby="selected-level">
+        <div class="project-mascot-dock" aria-hidden="true"><img alt="" hidden></div>
         <h3 id="selected-level"></h3>
         <p class="project-summary"></p>
         <div class="project-photos"></div>
@@ -511,7 +518,7 @@
         for (const field of projectDialog.querySelectorAll('[data-field]')) {
           field.textContent = project[field.dataset.field] || 'A preencher.';
         }
-        projectDialog.showModal();
+        inviteCharmanderIntoProject(action);
       });
       card.append(cover, copy);
       projectList.append(card);
@@ -574,6 +581,9 @@
       projectSection.classList.toggle('is-paused', stopped);
       const source = stopped ? staticSprite : animatedSprite;
       if (charmander.getAttribute('src') !== source) charmander.src = source;
+      const docked = projectDialog.querySelector('.project-mascot-dock img');
+      if (!docked.hidden) docked.src = source;
+      if (stopped) projectDialog.querySelector('.charmander-flight')?.getAnimations().forEach(animation => animation.finish());
       motionToggle.hidden = motionPreference.matches;
       motionToggle.textContent = motionPaused ? 'Ativar animações' : 'Pausar animações';
     }
@@ -598,43 +608,93 @@
     const reaction = walkway.querySelector('.charmander-reaction');
     let charmanderPosition = 0;
     let reactionTimeout;
+    let lastPointer;
+    const dock = projectDialog.querySelector('.project-mascot-dock img');
 
-    function moveCharmander() {
-      if (motionPaused || motionPreference.matches || document.hidden) return;
-      const limit = Math.max(0, walkway.clientWidth - charmanderButton.offsetWidth);
-      const next = Math.round(Math.random() * limit);
-      charmanderButton.style.setProperty('--charmander-facing', next > charmanderPosition ? '-1' : '1');
-      charmanderButton.style.setProperty('--charmander-x', next + 'px');
-      charmanderButton.style.setProperty('--charmander-y', -Math.round(Math.random() * 18) + 'px');
-      charmanderPosition = next;
+    function positionCharmander(x, y) {
+      charmanderButton.style.setProperty('--charmander-facing', x > charmanderPosition ? '-1' : '1');
+      charmanderButton.style.setProperty('--charmander-x', x + 'px');
+      charmanderButton.style.setProperty('--charmander-y', y + 'px');
+      charmanderPosition = x;
     }
 
-    let walkTimer;
-    function scheduleWalk() {
-      walkTimer = setTimeout(() => {
-        moveCharmander();
-        scheduleWalk();
-      }, 1700 + Math.random() * 1800);
+    function followPointer() {
+      if (!lastPointer || motionPaused || motionPreference.matches || projectDialog.open) return;
+      const section = projectSection.getBoundingClientRect();
+      const path = walkway.getBoundingClientRect();
+      const width = charmanderButton.offsetWidth;
+      const height = charmanderButton.offsetHeight;
+      const x = Math.max(section.left + 8, Math.min(lastPointer.x - width - 14, section.right - width - 8));
+      const y = Math.max(section.top + 8, Math.min(lastPointer.y - height - 12, section.bottom - height - 8));
+      charmanderButton.classList.add('is-following');
+      positionCharmander(x - path.left, y - (path.bottom - walkway.clientTop - 5 - height));
     }
+
+    projectSection.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || event.target.closest('.charmander-button')) return;
+      lastPointer = { x: event.clientX, y: event.clientY };
+      followPointer();
+    });
+    projectSection.addEventListener('pointerleave', () => {
+      lastPointer = undefined;
+      charmanderButton.classList.remove('is-following');
+      if (!projectDialog.open) positionCharmander(0, 0);
+    });
+    addEventListener('scroll', followPointer, { passive: true });
+
+    function inviteCharmanderIntoProject(action) {
+      const from = charmander.getBoundingClientRect();
+      const trigger = action.getBoundingClientRect();
+      const sprite = charmander.currentSrc || charmander.src;
+      projectDialog.showModal();
+      dock.src = sprite;
+      dock.hidden = false;
+      charmanderButton.classList.add('is-in-project');
+      if (motionPaused || motionPreference.matches || !dock.animate) return;
+
+      const to = dock.getBoundingClientRect();
+      const isVisible = from.bottom > 0 && from.top < innerHeight;
+      const origin = isVisible ? from : trigger;
+      const startX = origin.left + origin.width / 2 - 36;
+      const startY = origin.top + origin.height / 2 - 36;
+      const endX = to.left + to.width / 2 - 36;
+      const endY = to.top + to.height / 2 - 36;
+      const flight = document.createElement('img');
+      flight.className = 'charmander-flight';
+      flight.src = sprite;
+      flight.alt = '';
+      projectDialog.append(flight);
+      dock.style.visibility = 'hidden';
+
+      const leap = flight.animate([
+        { transform: 'translate(' + startX + 'px,' + startY + 'px) scale(.85) rotate(-12deg)' },
+        { transform: 'translate(' + (startX + endX) / 2 + 'px,' + (Math.min(startY, endY) - 52) + 'px) scale(1.55) perspective(420px) rotateY(38deg)', offset: .48 },
+        { transform: 'translate(' + endX + 'px,' + endY + 'px) scale(.78) rotate(0deg)' },
+      ], { duration: 650, easing: 'ease-in-out' });
+      const land = () => {
+        flight.remove();
+        dock.style.visibility = '';
+      };
+      leap.addEventListener('finish', land, { once: true });
+      leap.addEventListener('cancel', land, { once: true });
+    }
+
+    projectDialog.addEventListener('close', () => {
+      const flight = projectDialog.querySelector('.charmander-flight');
+      flight?.getAnimations().forEach(animation => animation.cancel());
+      dock.hidden = true;
+      charmanderButton.classList.remove('is-in-project');
+    });
 
     charmanderButton.addEventListener('click', () => {
-      clearTimeout(walkTimer);
       clearTimeout(reactionTimeout);
       reaction.textContent = 'Char!';
       charmanderButton.classList.remove('is-hopping');
       if (!motionPaused && !motionPreference.matches) {
         requestAnimationFrame(() => charmanderButton.classList.add('is-hopping'));
-        moveCharmander();
       }
       reactionTimeout = setTimeout(() => { reaction.textContent = ''; }, 1200);
-      scheduleWalk();
     });
-    new ResizeObserver(() => {
-      const limit = Math.max(0, walkway.clientWidth - charmanderButton.offsetWidth);
-      charmanderPosition = Math.min(charmanderPosition, limit);
-      charmanderButton.style.setProperty('--charmander-x', charmanderPosition + 'px');
-    }).observe(walkway);
-    scheduleWalk();
   </script>
 </body>
 </html>
