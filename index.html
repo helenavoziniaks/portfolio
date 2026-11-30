@@ -378,16 +378,34 @@
     const intro = document.querySelector('.intro');
     const stage = document.querySelector('.stage');
     let frame = 0;
+    let coverProgress;
+    let previousFrameTime;
 
-    function render() {
+    function render(now = performance.now()) {
       frame = 0;
       renderJourney();
       const distance = Math.max(1, intro.offsetHeight - stage.offsetHeight);
-      const progress = Math.min(1, Math.max(0, -intro.getBoundingClientRect().top / distance));
-      stage.style.setProperty('--progress', progress);
-      stage.style.setProperty('--scale', 1 - 0.30 * progress);
-      stage.style.setProperty('--lift', (-20 * progress * progress) + '%');
-      stage.style.setProperty('--radius', (28 * progress) + 'px');
+      const target = Math.min(1, Math.max(0, -intro.getBoundingClientRect().top / distance));
+      const elapsed = Math.max(1, Math.min(64, now - (previousFrameTime ?? now - 16)));
+      previousFrameTime = now;
+
+      if (coverProgress === undefined || motionPreference.matches) {
+        coverProgress = target;
+      } else {
+        coverProgress += (target - coverProgress) * (1 - Math.exp(-elapsed / 75));
+      }
+      if (Math.abs(target - coverProgress) < .002) coverProgress = target;
+
+      // Recolhe as bordas a partir do centro antes de elevar a capa.
+      const retreat = coverProgress * coverProgress * (3 - 2 * coverProgress);
+      const liftProgress = Math.max(0, (coverProgress - .24) / .76);
+      const lift = liftProgress * liftProgress * (3 - 2 * liftProgress);
+      stage.style.setProperty('--progress', target);
+      stage.style.setProperty('--scale', 1 - .28 * retreat);
+      stage.style.setProperty('--lift', (-15 * lift) + '%');
+      stage.style.setProperty('--radius', (28 * retreat) + 'px');
+
+      if (coverProgress !== target) schedule();
     }
 
     function schedule() {
