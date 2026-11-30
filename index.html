@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio pessoal de Helena Voziniak.">
+  <title>Helena Voziniak</title>
+  <style>
+    * { box-sizing: border-box }
+    html { color-scheme: dark; background: #0b0b0b; color: #f4f4f4; font-family: system-ui, sans-serif }
+    body { margin: 0 }
+    a { color: inherit }
+    a:focus-visible { outline: 2px solid white; outline-offset: 5px }
+    .intro { height: 205svh }
+    .stage {
+      position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate;
+      background: radial-gradient(ellipse at 50% 30%, #262626, #0b0b0b 70%);
+    }
+    .cover {
+      position: absolute; inset: 0; overflow: hidden;
+      display: grid; grid-template-rows: auto 1fr auto; padding: clamp(1.25rem, 5vw, 5rem);
+      background: radial-gradient(ellipse at 72% 28%, #343434, transparent 52%), #141414;
+      border: 1px solid #ffffff25; border-radius: var(--radius, 0);
+      transform: translateY(var(--lift, 0%)) scale(var(--scale, 1));
+      box-shadow: 0 1.5rem 5rem #0009;
+    }
+    .cover::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(120deg, transparent 0 48px, #ffffff0b 49px 50px, transparent 51px 82px);
+      mask-image: linear-gradient(90deg, transparent, black);
+    }
+    .label, .look, .title, .wordmark { position: relative }
+    .label { width: fit-content; font-size: .875rem; text-transform: uppercase; letter-spacing: .22em; color: #d3d3d3 }
+    .wordmark {
+      position: absolute; top: 18%; right: 6%; width: min(67vw, 53rem); aspect-ratio: 2.06;
+      filter: drop-shadow(0 1rem 1.5rem #0008); opacity: .83;
+    }
+    .wordmark span { position: absolute; inset: 0; background: linear-gradient(165deg, #b5b5b5, #636363 51%, #282828) }
+    .wordmark span:first-child { clip-path: polygon(0 100%,21% 0,32% 0,24% 37%,41% 37%,49% 0,60% 0,43% 88%,40% 88%,38% 100%,28% 100%,37% 55%,21% 55%,15% 88%,12% 88%,10% 100%) }
+    .wordmark span:last-child { clip-path: polygon(59% 12%,71% 12%,59% 73%,61% 73%,60% 86%,69% 86%,82% 31%,84% 31%,88% 12%,100% 12%,96% 32%,94% 32%,86% 72%,83% 72%,80% 88%,76% 88%,73% 100%,54% 100%,54% 88%,49% 88%,51% 72%,48% 72%) }
+    .title { align-self: end; margin: 0 0 clamp(1.4rem, 5vh, 4rem); font-size: clamp(3.25rem, 12vw, 11rem); line-height: .82; letter-spacing: -.08em }
+    .title span { display: block }
+    .look { justify-self: start; padding: .7rem 1rem; border: 1px solid #aaa; border-radius: 99px; text-decoration: none }
+    .look:hover { background: #eee; color: #111 }
+    .track { position: absolute; inset: auto 0 0; height: 3px; background: #ffffff22 }
+    .track::after { content: ""; display: block; height: 100%; background: #c5c5c5; transform: scaleX(var(--progress, 0)); transform-origin: left }
+    main { min-height: 75svh; padding: clamp(3rem, 9vw, 9rem) 7vw; border-top: 1px solid #ffffff26 }
+    main h2 { margin: 0 0 .5em; font-size: clamp(2.75rem, 8vw, 6rem); letter-spacing: -.07em; line-height: 1 }
+    main p { color: #ccc; font-size: clamp(1rem, 2.5vw, 1.4rem); max-width: 36ch; line-height: 1.55 }
+    main a { display: inline-block; margin-top: 1rem; text-underline-offset: .25em }
+    @media (max-width: 600px) {
+      .wordmark { top: 23%; right: 5%; width: 86vw }
+      .title { font-size: clamp(2.9rem, 15vw, 5.5rem) }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro { height: auto }
+      .stage { position: relative }
+      .cover { transform: none; border-radius: 0 }
+      .track { display: none }
+    }
+  </style>
+</head>
+<body>
+  <header class="intro" id="inicio">
+    <div class="stage">
+      <div class="cover">
+        <div class="label">Portfólio pessoal</div>
+        <div class="wordmark" aria-hidden="true"><span></span><span></span></div>
+        <h1 class="title"><span>Helena</span><span>Voziniak</span></h1>
+        <a class="look" href="#portfolio">Role para conhecer</a>
+      </div>
+      <div class="track" aria-hidden="true"></div>
+    </div>
+  </header>
+  <main id="portfolio" tabindex="-1">
+    <h2>Minha trajetória</h2>
+    <p>Um currículo em formato de portfólio, com um pouco da minha história e dos projetos que já realizei.</p>
+    <a href="#inicio">Voltar ao início</a>
+  </main>
+  <script>
+    const intro = document.querySelector('.intro');
+    const stage = document.querySelector('.stage');
+    let frame = 0;
+
+    function render() {
+      frame = 0;
+      const distance = Math.max(1, intro.offsetHeight - stage.offsetHeight);
+      const progress = Math.min(1, Math.max(0, -intro.getBoundingClientRect().top / distance));
+      stage.style.setProperty('--progress', progress);
+      stage.style.setProperty('--scale', 1 - 0.30 * progress);
+      stage.style.setProperty('--lift', (-20 * progress * progress) + '%');
+      stage.style.setProperty('--radius', (28 * progress) + 'px');
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    render();
+  </script>
+</body>
+</html>
