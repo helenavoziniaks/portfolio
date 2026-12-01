@@ -1,0 +1,79 @@
+.memory-gallery {
+  min-height: calc(100svh - 92px);
+  padding: clamp(2.5rem, 7vw, 6.5rem) 0 1.5rem;
+  color: #f5f5f6;
+  outline: none;
+}
+.memory-gallery header { text-align: center; }
+.memory-gallery header h2 {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 7rem);
+  letter-spacing: -.07em;
+}
+.memory-gallery header p { margin: .75rem auto 0; }
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: clamp(.85rem, 2.5vw, 2rem);
+  max-width: 75rem;
+  margin: clamp(1.5rem, 5vw, 4rem) auto 0;
+}
+.memory-card {
+  display: block;
+  width: 100%;
+  padding: .65rem;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  background: linear-gradient(145deg,#ffffff16,#ffffff05);
+  border: 1px solid #92929870;
+  border-radius: 1.15rem;
+}
+.memory-card:is(button) { cursor: pointer; }
+.memory-card img, .memory-placeholder {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: .7rem;
+  background: radial-gradient(ellipse at 50% 30%,#414147,#232328 75%);
+}
+.memory-card img { object-fit: cover; }
+.memory-placeholder { place-items: center; color: #d0d0d4; }
+.memory-label { display: block; padding: .7rem .4rem .25rem; font-weight: 650; }
+button.memory-card:hover, button.memory-card:focus-visible { border-color: #eee; }
+.memory-dialog {
+  box-sizing: border-box;
+  width: min(92vw, 46rem);
+  max-height: 88svh;
+  overflow: auto;
+  padding: clamp(.9rem, 3vw, 2rem);
+  color: #f5f5f6;
+  background: #19191d;
+  border: 1px solid #787880;
+  border-radius: 1.15rem;
+}
+.memory-dialog::backdrop { background: #08080cce; }
+.memory-dialog form { display: flex; justify-content: flex-end; margin-bottom: .75rem; }
+.memory-dialog button {
+  min-height: 44px;
+  padding: .4rem .9rem;
+  color: inherit;
+  font: inherit;
+  background: #34343b;
+  border: 1px solid #777780;
+  border-radius: .6rem;
+  cursor: pointer;
+}
+.memory-dialog img { display: block; width: 100%; max-height: 52svh; object-fit: contain; background: #101013; border-radius: .7rem; }
+.memory-copy h3 { margin: .35rem 0; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+.memory-copy h4 { margin: 1rem 0 .3rem; font-size: 1rem; }
+.memory-copy p { margin: .35rem 0; max-width: none; font-size: 1rem; white-space: pre-line; }
+.memory-copy .memory-date { margin-top: .8rem; font-size: .875rem; }
+@media (prefers-reduced-motion: no-preference) {
+  button.memory-card { transition: transform .24s ease, border-color .24s ease; }
+  button.memory-card:hover { transform: translateY(-5px); }
+}
+@media (max-width: 360px) {
+  .glass-nav { gap: 0; padding-inline: 3px; }
+  .glass-nav a:last-child span { right: 0; }
+}

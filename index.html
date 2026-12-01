@@ -7,6 +7,7 @@
   <title>Helena Voziniak</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
+  <link rel="stylesheet" href="./assets/gallery.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
   <style>
     * { box-sizing: border-box }
@@ -366,7 +367,7 @@
 .glass-nav span{display:none;position:absolute;bottom:calc(100% + 12px);padding:.4rem .65rem;color:white;background:#242426;border:1px solid #888;border-radius:8px;font:600 .8rem system-ui;white-space:nowrap}
 .glass-nav a:focus-visible span{display:block}
 @media(hover:hover){.glass-nav a:hover span{display:block}}
-#documentos[hidden],#premios[hidden],body.panel-open #inicio,body.panel-open #portfolio>:not(#documentos):not(#premios){display:none!important}
+[data-dock-panel][hidden],body.panel-open #inicio,body.panel-open #portfolio>:not([data-dock-panel]){display:none!important}
 body.panel-open #portfolio{padding-top:0;border:0}
 #portfolio{padding-bottom:max(92px,calc(75px + env(safe-area-inset-bottom)))}
 body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom))}
@@ -594,7 +595,7 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
         <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
       </dialog>
     </section>
-    <section hidden tabindex="-1" id="documentos" class="documents" aria-labelledby="documents-title">
+    <section hidden data-dock-panel tabindex="-1" id="documentos" class="documents" aria-labelledby="documents-title">
       <header class="documents-head">
         <div><p class="documents-program">FIRST Tech Challenge</p>
           <h2 id="documents-title">Documentos<br>desenvolvidos</h2>
@@ -623,7 +624,7 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
         </article>
       </div>
     </section>
-    <section hidden id="premios" tabindex="0" aria-labelledby="premios-title" aria-roledescription="carrossel">
+    <section hidden data-dock-panel id="premios" tabindex="0" aria-labelledby="premios-title" aria-roledescription="carrossel">
       <div class="aw-stage"></div>
       <h2 id="premios-title" class="aw-controls">Prêmios e Conquistas</h2>
       <div class="aw-tabs aw-controls" role="group" aria-label="Escolher conquista"><span class="aw-line" aria-hidden="true"></span></div>
@@ -633,6 +634,24 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
         <button type="button" class="aw-arrow aw-next" aria-label="Próximo prêmio"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14h18m-8-8 8 8-8 8"/></svg></button>
       </div>
     </section>
+    <section class="memory-gallery" id="galeria" hidden data-dock-panel tabindex="-1" aria-labelledby="gallery-title">
+      <header>
+        <h2 id="gallery-title">Galeria</h2>
+        <p>Momentos que guardo e o que cada um significa para mim.</p>
+      </header>
+      <div class="memory-grid"></div>
+      <dialog class="memory-dialog" aria-labelledby="memory-title" data-lenis-prevent>
+        <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+        <img alt="">
+        <div class="memory-copy">
+          <p class="memory-date"></p>
+          <h3 id="memory-title"></h3>
+          <p class="memory-context"></p>
+          <h4>O que esse momento significa para mim</h4>
+          <p class="memory-meaning"></p>
+        </div>
+      </dialog>
+    </section>
     <a href="#inicio">Voltar ao início</a>
   </main>
 <nav class="glass-nav" aria-label="Navegação principal"><a href="#inicio" aria-label="Início"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5 M5 9v11h5v-6h4v6h5V9"/></svg><span aria-hidden="true">Início</span></a>
@@ -640,7 +659,9 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
 <a href="#marcos" aria-label="Trajetória"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h9a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9 M7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M21 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg><span aria-hidden="true">Trajetória</span></a>
 <a href="#projetos" aria-label="Projetos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span aria-hidden="true">Projetos</span></a>
 <a href="#premios" aria-label="Prêmios"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0z M7 5H3v2a4 4 0 0 0 5 4 M17 5h4v2a4 4 0 0 1-5 4 M12 13v5 M8 21h8l-1-3H9z"/></svg><span aria-hidden="true">Prêmios</span></a>
-<a href="#documentos" aria-label="Documentações"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 17h6"/></svg><span aria-hidden="true">Documentações</span></a></nav>
+<a href="#documentos" aria-label="Documentações"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 17h6"/></svg><span aria-hidden="true">Documentações</span></a>
+<a href="#galeria" aria-label="Galeria"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 17 4-4 3 3 4-5 5 6"/></svg><span aria-hidden="true">Galeria</span></a></nav>
+  <script src="./assets/gallery.js" defer></script>
   <script id="lenis-script" src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
   <script>
     const intro = document.querySelector('.intro');
@@ -1373,7 +1394,7 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
 (() => {
   const dock = document.querySelector('.glass-nav');
   const links = [...dock.querySelectorAll('a')];
-  const panels = ['premios','documentos'].map(id => document.getElementById(id));
+  const panels = [...document.querySelectorAll('[data-dock-panel]')];
   const homeStops = ['inicio','portfolio','marcos','projetos'].map(id => document.getElementById(id));
   const current = id => links.forEach(link => {
     if (link.hash === '#' + id) link.setAttribute('aria-current','location');
