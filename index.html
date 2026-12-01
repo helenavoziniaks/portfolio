@@ -356,9 +356,25 @@
     #premios[data-paused] .aw-piece i { animation-play-state: paused; }
     @media(prefers-reduced-motion:reduce) { #premios .aw-piece i { animation: none; transform: rotate(var(--angle)); } #premios .aw-line { transition: none; } }
   </style>
-</head>
+<style>
+.glass-nav{position:fixed;z-index:100;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:5px;border-radius:19px;color:#fff;border:1px solid #ffffff60;background:linear-gradient(155deg,#505055df,#28282ce8);box-shadow:inset 0 1px 0 #ffffff42,0 6px 24px #0006}
+@supports(backdrop-filter:blur(16px)){.glass-nav{background:linear-gradient(155deg,#636369ab,#252529c9);backdrop-filter:blur(18px) saturate(.35)}}
+.glass-nav a{position:relative;display:grid;place-items:center;width:clamp(44px,6vw,50px);height:44px;color:#fff;border-radius:13px}
+.glass-nav svg{width:21px;height:21px}
+.glass-nav a:is(:hover,:focus-visible,[aria-current]){background:#ffffff28}
+.glass-nav a:focus-visible{outline:2px solid white}
+.glass-nav span{display:none;position:absolute;bottom:calc(100% + 12px);padding:.4rem .65rem;color:white;background:#242426;border:1px solid #888;border-radius:8px;font:600 .8rem system-ui;white-space:nowrap}
+.glass-nav a:focus-visible span{display:block}
+@media(hover:hover){.glass-nav a:hover span{display:block}}
+#documentos[hidden],#premios[hidden],body.panel-open #inicio,body.panel-open #portfolio>:not(#documentos):not(#premios){display:none!important}
+body.panel-open #portfolio{padding-top:0;border:0}
+#portfolio{padding-bottom:max(92px,calc(75px + env(safe-area-inset-bottom)))}
+body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom))}
+.document-copy .bio-notes p{font:400 1rem/1.55 system-ui;color:inherit;max-width:62ch;margin:.75rem 0}
+.document-copy .bio-notes a{display:inline-block;margin:.35rem 0 1.2rem;text-decoration:underline;text-underline-offset:.22em}
+</style></head>
 <body>
-  <header class="intro" id="inicio">
+  <header tabindex="-1" class="intro" id="inicio">
     <div class="stage">
       <div class="cover">
         <div class="label">Portfólio pessoal</div>
@@ -395,7 +411,7 @@
       <p class="moment-detail"></p>
       <form method="dialog"><button type="submit">Voltar à trajetória</button></form>
     </dialog>
-    <section class="projects" id="projetos" aria-labelledby="level-heading">
+    <section tabindex="-1" class="projects" id="projetos" aria-labelledby="level-heading">
       <div class="pixel-field" aria-hidden="true"></div>
       <div class="charmander-walkway">
         <button class="charmander-button" type="button" aria-label="Interagir com Charmander"><img class="projects-charmander" src="https://play.pokemonshowdown.com/sprites/gen5/charmander.png" width="88" height="88" loading="lazy" alt="Charmander em pixel art"><span class="charmander-reaction" aria-hidden="true"></span></button>
@@ -419,7 +435,7 @@
         <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
       </dialog>
     </section>
-    <section id="documentos" class="documents" aria-labelledby="documents-title">
+    <section hidden tabindex="-1" id="documentos" class="documents" aria-labelledby="documents-title">
       <header class="documents-head">
         <div><p class="documents-program">FIRST Tech Challenge</p>
           <h2 id="documents-title">Documentos<br>desenvolvidos</h2>
@@ -439,13 +455,16 @@
         <article class="document-cover biobuzz">
           <img loading="lazy" src="./assets/biobuzz.png" alt="Logo BIOBUZZ da FIRST Tech Challenge apresentada pela RTX">
           <div class="document-copy"><p>FTC · 2026–2027</p><h3>Portfólio BIOBUZZ</h3>
+<div class="bio-notes"><p>Na Acrux ROBOCEP, fiquei responsável pelos projetos e pela produção do portfólio. Para a competição, precisei resumir a temporada em 16 páginas. Nas oficinas com a ONG Passos, por exemplo, contei como dez crianças passaram do primeiro contato com a robótica à montagem de um aeromodelo.</p>
+<p>A gestão me ensinou a organizar prazos. Nos projetos com a comunidade, aprendi a adaptar minha comunicação a cada público. Escrever sobre engenharia e programação também me ajudou a entender os testes da equipe e a explicar por que decidimos mudar um mecanismo.</p>
+<a href="./documentos/portfolio-biobuzz.pdf">Ler o portfólio BIOBUZZ (PDF)</a></div>
             <details><summary>Explorar temporada</summary><p>A arena funciona como uma colmeia. As alianças coletam pólen e néctar, inclinam as colmeias e disputam espaço nas flores na etapa final da partida.</p>
             <a href="https://noticias.portaldaindustria.com.br/noticias/robotica/conheca-o-desafio-da-biobuzz-nova-temporada-da-first-tech-challenge/">Conhecer o desafio com o SESI</a></details>
           </div>
         </article>
       </div>
     </section>
-    <section id="premios" tabindex="0" aria-labelledby="premios-title" aria-roledescription="carrossel">
+    <section hidden id="premios" tabindex="0" aria-labelledby="premios-title" aria-roledescription="carrossel">
       <div class="aw-stage"></div>
       <h2 id="premios-title" class="aw-controls">Prêmios e Conquistas</h2>
       <div class="aw-tabs aw-controls" role="group" aria-label="Escolher conquista"><span class="aw-line" aria-hidden="true"></span></div>
@@ -457,6 +476,12 @@
     </section>
     <a href="#inicio">Voltar ao início</a>
   </main>
+<nav class="glass-nav" aria-label="Navegação principal"><a href="#inicio" aria-label="Início"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5 M5 9v11h5v-6h4v6h5V9"/></svg><span aria-hidden="true">Início</span></a>
+<a href="#portfolio" aria-label="Apresentação"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span aria-hidden="true">Apresentação</span></a>
+<a href="#marcos" aria-label="Trajetória"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h9a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9 M7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M21 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg><span aria-hidden="true">Trajetória</span></a>
+<a href="#projetos" aria-label="Projetos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span aria-hidden="true">Projetos</span></a>
+<a href="#premios" aria-label="Prêmios"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0z M7 5H3v2a4 4 0 0 0 5 4 M17 5h4v2a4 4 0 0 1-5 4 M12 13v5 M8 21h8l-1-3H9z"/></svg><span aria-hidden="true">Prêmios</span></a>
+<a href="#documentos" aria-label="Documentações"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 17h6"/></svg><span aria-hidden="true">Documentações</span></a></nav>
   <script id="lenis-script" src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
   <script>
     const intro = document.querySelector('.intro');
@@ -1185,5 +1210,46 @@
     reduced.addEventListener('change', () => { if (reduced.matches) introAnimations.splice(0).forEach(a=>a.cancel()); auto(); });
   })();
   </script>
+<script>
+(() => {
+  const dock = document.querySelector('.glass-nav');
+  const links = [...dock.querySelectorAll('a')];
+  const panels = ['premios','documentos'].map(id => document.getElementById(id));
+  const homeStops = ['inicio','portfolio','marcos','projetos'].map(id => document.getElementById(id));
+  const current = id => links.forEach(link => {
+    if (link.hash === '#' + id) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+  function highlight() {
+    if (document.body.classList.contains('panel-open')) return;
+    const active = homeStops.filter(stop => stop.getBoundingClientRect().top <= innerHeight * .35).pop();
+    current(active?.id || 'inicio');
+  }
+  function navigate(moveFocus) {
+    const target = document.getElementById(location.hash.slice(1)) || homeStops[0];
+    const panel = panels.includes(target);
+    panels.forEach(section => section.hidden = section !== target);
+    document.body.classList.toggle('panel-open',panel);
+    if (typeof pageScroll !== 'undefined') pageScroll?.resize();
+    if (moveFocus || location.hash) {
+      const top = Math.max(0,scrollY + target.getBoundingClientRect().top);
+      if (typeof pageScroll !== 'undefined' && pageScroll) pageScroll.scrollTo(top,{immediate:true,force:true});
+      else window.scrollTo({top,behavior:'instant'});
+      if (moveFocus) target.focus({preventScroll:true});
+    }
+    if (panel) current(target.id); else highlight();
+  }
+  dock.addEventListener('click',event => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+    navigate(true);
+  });
+  window.addEventListener('hashchange',() => navigate(true));
+  window.addEventListener('scroll',highlight,{passive:true});
+  navigate(false);
+})();
+</script>
 </body>
 </html>
