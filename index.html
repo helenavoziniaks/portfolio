@@ -373,104 +373,8 @@ body.panel-open #portfolio{padding-top:0;border:0}
 body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom))}
 .document-copy .bio-notes p{font:400 1rem/1.55 system-ui;color:inherit;max-width:62ch;margin:.75rem 0}
 .document-copy .bio-notes a{display:inline-block;margin:.35rem 0 1.2rem;text-decoration:underline;text-underline-offset:.22em}
-</style><style>
-.software-showcase {
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(.5rem, 2vw, 1.5rem);
-  min-width: 0;
-}
-.software-showcase .presentation-figure {
-  align-self: center;
-}
-.software-reel { min-width: 0; }
-.software-reel h3 {
-  color: #f4f4f6;
-  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
-  line-height: 1.15;
-  margin: 0 0 .6rem;
-}
-.software-track { display: grid; gap: .5rem; }
-.software-card {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 68px;
-  padding: .3rem .55rem;
-  color: #fff;
-  background: linear-gradient(145deg,#2b2b32,#17171b);
-  border: 1px solid #696971;
-  border-radius: 12px;
-  font: inherit;
-  cursor: pointer;
-}
-.software-logo {
-  display: block;
-  width: min(100%, 6rem);
-  height: 3.5rem;
-  object-fit: contain;
-  background: #fff;
-  border-radius: .65rem;
-  box-sizing: border-box;
-  padding: .25rem .45rem;
-  pointer-events: none;
-}
-.software-logo[hidden] { display: none; }
-.software-card[data-logo-missing]::after { content: attr(aria-label); }
-.software-card:is(:hover,:focus-visible,[data-center]) { border-color: var(--tool-color); }
-.software-track[data-ready] {
-  position: relative;
-  height: 236px;
-  perspective: 550px;
-  touch-action: pan-y;
-}
-.software-track[data-ready] .software-card {
-  position: absolute;
-  top: 50%;
-  transform: translateY(calc(-50% + var(--slot) * 76px)) rotateX(calc(var(--slot) * -25deg)) scale(var(--scale));
-  opacity: var(--opacity);
-  z-index: var(--depth);
-  transition: transform .42s cubic-bezier(.2,.78,.26,1), opacity .25s, border-color .2s;
-}
-.software-card[data-offstage] { visibility: hidden; pointer-events: none; }
-.software-dialog button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: .45rem .8rem;
-  background: #26262c;
-  color: white;
-  border: 1px solid #737380;
-  border-radius: .65rem;
-  cursor: pointer;
-  font: inherit;
-}
-.software-dialog {
-  box-sizing: border-box;
-  width: min(94vw, 36rem);
-  max-height: 85svh;
-  overflow: auto;
-  padding: clamp(1rem, 4vw, 2.2rem);
-  border: 1px solid var(--tool-color, #888);
-  border-radius: 1.1rem;
-  color: #fff;
-  background: #18181e;
-}
-.software-dialog::backdrop { background: #060608c9; }
-.software-dialog form { display: flex; justify-content: flex-end; }
-.software-dialog h3 { color: var(--tool-color); font-size: clamp(1.75rem, 5vw, 2.5rem); margin: .3rem 0 .65rem; }
-.software-dialog p, .software-dialog dd { font-size: 1rem; line-height: 1.55; max-width: none; }
-.software-dialog dt { font-weight: 700; margin-top: .85rem; }
-.software-dialog dd { margin: .2rem 0 0; color: #d7d7de; }
-.software-showcase button:focus-visible, .software-dialog button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-@media (min-width: 761px) and (max-width: 1080px) { .trajectory-intro { grid-template-columns: 1fr; } }
-@media (max-width: 480px) {
-  .software-showcase { grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .software-track[data-ready] .software-card { transition: none; }
-}
 </style>
+<link rel="stylesheet" href="./assets/software-carousel.css">
 </head>
 <body>
   <header tabindex="-1" class="intro" id="inicio">
@@ -509,10 +413,10 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
               <img class="software-logo" src="https://cdn.shopify.com/s/files/1/0607/7169/6733/products/RDworks_480x480.png?v=1704363999" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
             <button type="button" class="software-card" data-software="2" style="--tool-color: #93ed94" aria-haspopup="dialog" aria-label="Bambu Studio">
-              <img class="software-logo" src="https://cdn-forum.bambulab.com/original/3X/c/d/cdcf93eda20dae5eae18a529ea1745c777978592.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
+              <img class="software-logo" src="https://wiki.bambulab.com/admin/home/logo-large.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
             <button type="button" class="software-card" data-software="3" style="--tool-color: #c3eb8a" aria-haspopup="dialog" aria-label="CorelDRAW">
-              <img class="software-logo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/f6/04/9c/f6049c1d-68a4-2a43-a9f7-84250aa2567f/CorelDraw.png/1200x630bb.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
+              <img class="software-logo" src="https://image.pngaaa.com/206/5465206-middle.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
             <button type="button" class="software-card" data-software="4" style="--tool-color: #e0acff" aria-haspopup="dialog" aria-label="Figma">
               <img class="software-logo" src="https://w7.pngwing.com/pngs/911/515/png-transparent-figma-logo-brand-logos-brands-in-colors-icon.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
@@ -1432,8 +1336,8 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
     for (const [i, card] of cards.entries()) {
       const slot = (i - active + total + 3) % total - 3;
       card.style.setProperty('--slot', slot);
-      card.style.setProperty('--scale', slot ? '.89' : '1');
-      card.style.setProperty('--opacity', slot ? '.78' : '1');
+      card.style.setProperty('--scale', slot ? '.76' : '1.12');
+      card.style.setProperty('--opacity', slot ? '.67' : '1');
       card.style.setProperty('--depth', slot ? '1' : '2');
       card.toggleAttribute('data-center', slot === 0);
       card.toggleAttribute('data-offstage', Math.abs(slot) > 1);
