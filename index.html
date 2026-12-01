@@ -372,7 +372,116 @@ body.panel-open #portfolio{padding-top:0;border:0}
 body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom))}
 .document-copy .bio-notes p{font:400 1rem/1.55 system-ui;color:inherit;max-width:62ch;margin:.75rem 0}
 .document-copy .bio-notes a{display:inline-block;margin:.35rem 0 1.2rem;text-decoration:underline;text-underline-offset:.22em}
-</style></head>
+</style><style>
+.software-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+.software-showcase .presentation-figure {
+  align-self: center;
+}
+.software-reel { min-width: 0; }
+.software-reel h3 {
+  color: #f4f4f6;
+  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+  line-height: 1.15;
+  margin: 0 0 .6rem;
+}
+.software-track { display: grid; gap: .5rem; }
+.software-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .65rem;
+  width: 100%;
+  min-height: 64px;
+  padding: .55rem;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(145deg,#2b2b32,#17171b);
+  border: 1px solid #696971;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.software-card strong, .software-card small { display: block; overflow-wrap: anywhere; }
+.software-card small { color: #dedee5; font-size: .875rem; line-height: 1.2; }
+.software-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: #111;
+  background: var(--tool-color);
+  border-radius: .5rem;
+  font: 800 .75rem ui-monospace, monospace;
+}
+.software-card:is(:hover,:focus-visible,[data-center]) { border-color: var(--tool-color); }
+.software-track[data-ready] {
+  position: relative;
+  height: 236px;
+  perspective: 550px;
+  touch-action: pan-y;
+}
+.software-track[data-ready] .software-card {
+  position: absolute;
+  top: 50%;
+  transform: translateY(calc(-50% + var(--slot) * 76px)) rotateX(calc(var(--slot) * -25deg)) scale(var(--scale));
+  opacity: var(--opacity);
+  z-index: var(--depth);
+  transition: transform .42s cubic-bezier(.2,.78,.26,1), opacity .25s, border-color .2s;
+}
+.software-card[data-offstage] { visibility: hidden; pointer-events: none; }
+.software-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+.software-controls button, .software-dialog button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  background: #26262c;
+  color: white;
+  border: 1px solid #737380;
+  border-radius: .65rem;
+  cursor: pointer;
+  font: inherit;
+}
+.software-position { font: 600 .875rem ui-monospace, monospace; color: #ddd; }
+.software-dialog {
+  box-sizing: border-box;
+  width: min(94vw, 36rem);
+  max-height: 85svh;
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 2.2rem);
+  border: 1px solid var(--tool-color, #888);
+  border-radius: 1.1rem;
+  color: #fff;
+  background: #18181e;
+}
+.software-dialog::backdrop { background: #060608c9; }
+.software-dialog form { display: flex; justify-content: flex-end; }
+.software-dialog h3 { color: var(--tool-color); font-size: clamp(1.75rem, 5vw, 2.5rem); margin: .3rem 0 .65rem; }
+.software-dialog p, .software-dialog dd { font-size: 1rem; line-height: 1.55; max-width: none; }
+.software-dialog dt { font-weight: 700; margin-top: .85rem; }
+.software-dialog dd { margin: .2rem 0 0; color: #d7d7de; }
+.software-showcase button:focus-visible, .software-dialog button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (min-width: 761px) and (max-width: 1080px) { .trajectory-intro { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .software-showcase { grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); }
+  .software-card { gap: .4rem; }
+  .software-mark { width: 1.6rem; height: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .software-track[data-ready] .software-card { transition: none; }
+}
+</style>
+</head>
 <body>
   <header tabindex="-1" class="intro" id="inicio">
     <div class="stage">
@@ -390,7 +499,7 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
       <div class="presentation-copy">
         <h2 id="trajectory-title">Apresentação</h2>
         <p>Me chamo Helena Voziniak, sou estudante do ensino médio e gosto de transformar ideias em projetos. Minha trajetória passa pelo voleibol, pelo trabalho voluntário e pela robótica, onde encontrei espaço para criar, trabalhar em equipe e assumir novos desafios.</p>
-        <p>Role para acompanhar os momentos que marcaram esse caminho, dos primeiros passos na escola aos projetos e competições de robótica.</p>
+        <p>Entre a comunicação e a robótica, aprendo a editar vídeos, planejar interfaces e preparar peças para fabricação. Selecione uma ferramenta para ver como ela faz parte desse aprendizado.</p>
         <dl class="impact-counts" aria-label="Indicadores de impacto">
           <div class="impact-count"><dt>Pessoas</dt><dd><span class="impact-value" data-target="100" aria-hidden="true">100</span><span class="impact-reader">100</span></dd></div>
           <div class="impact-count"><dt>Projetos</dt><dd><span class="impact-value" data-target="100" aria-hidden="true">100</span><span class="impact-reader">100</span></dd></div>
@@ -398,8 +507,58 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
         <small class="impact-counts-note">Valores de teste</small>
         <a class="trajectory-cta" href="#marcos">Explorar minha trajetória <span aria-hidden="true">↓</span></a>
       </div>
-      <figure class="presentation-figure"><img class="trajectory-portrait" src="./mascote.png?v=9ddc5f20b73f" alt="Mascote 3D da Helena" decoding="async"></figure>
+      <div class="software-showcase">
+        <figure class="presentation-figure"><img class="trajectory-portrait" src="./mascote.png?v=9ddc5f20b73f" alt="Mascote 3D da Helena" decoding="async"></figure>
+        <div class="software-reel" role="group" aria-labelledby="software-title">
+          <h3 id="software-title">Ferramentas que uso</h3>
+          <div class="software-track">
+            <button type="button" class="software-card" data-software="0" style="--tool-color: #87eddc" aria-haspopup="dialog">
+              <span class="software-mark" aria-hidden="true">CC</span>
+              <span><strong>CapCut</strong><small>Edição de vídeo</small></span>
+            </button>
+            <button type="button" class="software-card" data-software="1" style="--tool-color: #ffd182" aria-haspopup="dialog">
+              <span class="software-mark" aria-hidden="true">RD</span>
+              <span><strong>RDWorks</strong><small>Corte e gravação a laser</small></span>
+            </button>
+            <button type="button" class="software-card" data-software="2" style="--tool-color: #93ed94" aria-haspopup="dialog">
+              <span class="software-mark" aria-hidden="true">BS</span>
+              <span><strong>Bambu Studio</strong><small>Impressão 3D · Bambu Lab</small></span>
+            </button>
+            <button type="button" class="software-card" data-software="3" style="--tool-color: #c3eb8a" aria-haspopup="dialog">
+              <span class="software-mark" aria-hidden="true">CD</span>
+              <span><strong>CorelDRAW</strong><small>Design vetorial</small></span>
+            </button>
+            <button type="button" class="software-card" data-software="4" style="--tool-color: #e0acff" aria-haspopup="dialog">
+              <span class="software-mark" aria-hidden="true">FI</span>
+              <span><strong>Figma</strong><small>Interfaces e protótipos</small></span>
+            </button>
+            <button type="button" class="software-card" data-software="5" style="--tool-color: #ff9d9d" aria-haspopup="dialog">
+              <span class="software-mark" aria-hidden="true">SW</span>
+              <span><strong>SOLIDWORKS</strong><small>CAD mecânico</small></span>
+            </button>
+            <button type="button" class="software-card" data-software="6" style="--tool-color: #9dd0ff" aria-haspopup="dialog">
+              <span class="software-mark" aria-hidden="true">ON</span>
+              <span><strong>Onshape</strong><small>CAD colaborativo</small></span>
+            </button>
+          </div>
+          <div class="software-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Ferramenta anterior">↑</button>
+            <span class="software-position" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Próxima ferramenta">↓</button>
+          </div>
+        </div>
+      </div>
     </section>
+    <dialog class="software-dialog" aria-labelledby="software-detail-title" data-lenis-prevent>
+      <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+      <h3 id="software-detail-title"></h3>
+      <p class="software-summary"></p>
+      <dl>
+        <dt>Para que serve</dt><dd></dd>
+        <dt>Como me ajuda a evoluir</dt><dd></dd>
+        <dt>Onde pode ser útil no trabalho</dt><dd></dd>
+      </dl>
+    </dialog>
     <section class="journey" id="marcos" tabindex="-1" aria-label="Galeria da trajetória">
       <div class="journey-window">
         <div class="circuit" aria-hidden="true"></div>
@@ -1249,6 +1408,90 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
   window.addEventListener('hashchange',() => navigate(true));
   window.addEventListener('scroll',highlight,{passive:true});
   navigate(false);
+})();
+</script>
+<script>
+(() => {
+  const track = document.querySelector('.software-track');
+  const reel = track.closest('.software-reel');
+  const cards = [...track.querySelectorAll('.software-card')];
+  const controls = reel.querySelector('.software-controls');
+  const position = reel.querySelector('.software-position');
+  const dialog = document.querySelector('.software-dialog');
+  const details = [["Organizo imagens, som e legendas para contar uma história em vídeo.","Editar cortes, ajustar o ritmo e legendar vídeos curtos.","Desenvolvo narrativa visual e aprendo a adaptar o mesmo conteúdo para públicos e formatos diferentes.","Equipes de marketing, comunicação e produção audiovisual podem usar a ferramenta para redes sociais e apresentações." ] ,
+    ["Preparo arquivos vetoriais para equipamentos de corte e gravação a laser.","Separar corte e gravação em camadas e organizar a ordem das operações.","Aprendo a relacionar o desenho às exigências do material e a conferir o arquivo antes de produzir.","Oficinas, fab labs e empresas de comunicação visual podem produzir gabaritos, placas e peças personalizadas." ] ,
+    ["Transformo um modelo 3D em instruções para a impressora.","Orientar as peças, planejar suportes e conferir a prévia das camadas.","Desenvolvo a capacidade de equilibrar acabamento, tempo e consumo de material ao preparar protótipos.","Laboratórios, oficinas de prototipagem e equipes de produto podem preparar peças de teste e dispositivos auxiliares." ] ,
+    ["Crio artes vetoriais que podem ser redimensionadas sem perder nitidez.","Desenhar elementos de identidade visual e preparar arquivos para impressão e recorte.","Exercito composição e atenção às especificações de produção, como dimensões e margens.","Gráficas e equipes de comunicação visual podem produzir adesivos, materiais de divulgação e sinalização." ] ,
+    ["Planejo interfaces e mostro como as telas funcionam antes da implementação.","Montar fluxos navegáveis, organizar componentes e incorporar comentários da equipe.","Aprendo a tomar decisões pensando em quem vai usar a interface e a apresentar as escolhas com clareza.","Equipes de design, produto e desenvolvimento podem alinhar fluxos e testar ideias antes de programar." ] ,
+    ["Modelo peças e montagens em 3D para estudar como os componentes se encaixam.","Definir cotas, verificar interferências e preparar desenhos técnicos.","Desenvolvo raciocínio espacial e aprendo a prever problemas de montagem antes da fabricação.","Equipes de engenharia mecânica, robótica e manufatura podem projetar conjuntos e documentar peças." ] ,
+    ["Modelo peças e montagens no navegador e acompanho suas revisões em equipe.","Compartilhar projetos, comparar versões e revisar alterações de modelagem.","Aprendo a registrar decisões e acompanhar mudanças feitas por outras pessoas no mesmo projeto.","Equipes de engenharia e desenvolvimento de produto podem revisar modelos em conjunto, inclusive à distância."]];
+  let active = 0;
+  let opener;
+  let dragStart;
+  let ignoreClick = false;
+
+  function show(index) {
+    const total = cards.length;
+    active = (index + total) % total;
+    for (const [i, card] of cards.entries()) {
+      const slot = (i - active + total + 3) % total - 3;
+      card.style.setProperty('--slot', slot);
+      card.style.setProperty('--scale', slot ? '.89' : '1');
+      card.style.setProperty('--opacity', slot ? '.78' : '1');
+      card.style.setProperty('--depth', slot ? '1' : '2');
+      card.toggleAttribute('data-center', slot === 0);
+      card.toggleAttribute('data-offstage', Math.abs(slot) > 1);
+      card.tabIndex = slot === 0 ? 0 : -1;
+    }
+    position.textContent = (active + 1) + ' / ' + total;
+  }
+
+  controls.addEventListener('click', event => {
+    const control = event.target.closest('[data-step]');
+    if (control) show(active + Number(control.dataset.step));
+  });
+
+  reel.addEventListener('keydown', event => {
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const forward = ['ArrowDown', 'ArrowRight'].includes(event.key);
+    show(active + (forward ? 1 : -1));
+    cards[active].focus({preventScroll: true});
+  });
+
+  track.addEventListener('pointerdown', event => {
+    ignoreClick = false;
+    if (event.isPrimary && event.button === 0) dragStart = event.clientX;
+  });
+  track.addEventListener('pointercancel', () => { dragStart = undefined; });
+  track.addEventListener('pointerup', event => {
+    if (dragStart === undefined) return;
+    const distance = event.clientX - dragStart;
+    dragStart = undefined;
+    if (Math.abs(distance) < 40) return;
+    ignoreClick = true;
+    show(active + (distance < 0 ? 1 : -1));
+    if (track.contains(document.activeElement)) cards[active].focus({preventScroll: true});
+  });
+
+  track.addEventListener('click', event => {
+    const card = event.target.closest('.software-card');
+    if (!card || (ignoreClick && event.detail > 0)) return;
+    const index = Number(card.dataset.software);
+    const [summary, ...points] = details[index];
+    show(index);
+    opener = card;
+    dialog.querySelector('h3').textContent = card.querySelector('strong').textContent;
+    dialog.querySelector('.software-summary').textContent = summary;
+    dialog.querySelectorAll('dd').forEach((item, i) => { item.textContent = points[i]; });
+    dialog.style.setProperty('--tool-color', card.style.getPropertyValue('--tool-color'));
+    dialog.showModal();
+  });
+
+  dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
+  show(active);
+  track.dataset.ready = '';
+  controls.hidden = false;
 })();
 </script>
 </body>
