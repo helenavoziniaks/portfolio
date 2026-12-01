@@ -394,13 +394,10 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
 .software-track { display: grid; gap: .5rem; }
 .software-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: .65rem;
+  place-items: center;
   width: 100%;
-  min-height: 64px;
-  padding: .55rem;
-  text-align: left;
+  min-height: 68px;
+  padding: .3rem .55rem;
   color: #fff;
   background: linear-gradient(145deg,#2b2b32,#17171b);
   border: 1px solid #696971;
@@ -408,18 +405,19 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
   font: inherit;
   cursor: pointer;
 }
-.software-card strong, .software-card small { display: block; overflow-wrap: anywhere; }
-.software-card small { color: #dedee5; font-size: .875rem; line-height: 1.2; }
-.software-mark {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  color: #111;
-  background: var(--tool-color);
-  border-radius: .5rem;
-  font: 800 .75rem ui-monospace, monospace;
+.software-logo {
+  display: block;
+  width: min(100%, 6rem);
+  height: 3.5rem;
+  object-fit: contain;
+  background: #fff;
+  border-radius: .65rem;
+  box-sizing: border-box;
+  padding: .25rem .45rem;
+  pointer-events: none;
 }
+.software-logo[hidden] { display: none; }
+.software-card[data-logo-missing]::after { content: attr(aria-label); }
 .software-card:is(:hover,:focus-visible,[data-center]) { border-color: var(--tool-color); }
 .software-track[data-ready] {
   position: relative;
@@ -436,13 +434,7 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
   transition: transform .42s cubic-bezier(.2,.78,.26,1), opacity .25s, border-color .2s;
 }
 .software-card[data-offstage] { visibility: hidden; pointer-events: none; }
-.software-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-}
-.software-controls button, .software-dialog button {
+.software-dialog button {
   min-width: 44px;
   min-height: 44px;
   padding: .45rem .8rem;
@@ -453,7 +445,6 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
   cursor: pointer;
   font: inherit;
 }
-.software-position { font: 600 .875rem ui-monospace, monospace; color: #ddd; }
 .software-dialog {
   box-sizing: border-box;
   width: min(94vw, 36rem);
@@ -475,8 +466,6 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
 @media (min-width: 761px) and (max-width: 1080px) { .trajectory-intro { grid-template-columns: 1fr; } }
 @media (max-width: 480px) {
   .software-showcase { grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); }
-  .software-card { gap: .4rem; }
-  .software-mark { width: 1.6rem; height: 1.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .software-track[data-ready] .software-card { transition: none; }
@@ -513,39 +502,27 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
         <div class="software-reel" role="group" aria-labelledby="software-title">
           <h3 id="software-title">Ferramentas que uso</h3>
           <div class="software-track">
-            <button type="button" class="software-card" data-software="0" style="--tool-color: #87eddc" aria-haspopup="dialog">
-              <span class="software-mark" aria-hidden="true">CC</span>
-              <span><strong>CapCut</strong><small>Edição de vídeo</small></span>
+            <button type="button" class="software-card" data-software="0" style="--tool-color: #87eddc" aria-haspopup="dialog" aria-label="CapCut">
+              <img class="software-logo" src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Capcut-icon.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
-            <button type="button" class="software-card" data-software="1" style="--tool-color: #ffd182" aria-haspopup="dialog">
-              <span class="software-mark" aria-hidden="true">RD</span>
-              <span><strong>RDWorks</strong><small>Corte e gravação a laser</small></span>
+            <button type="button" class="software-card" data-software="1" style="--tool-color: #ffd182" aria-haspopup="dialog" aria-label="RDWorks">
+              <img class="software-logo" src="https://cdn.shopify.com/s/files/1/0607/7169/6733/products/RDworks_480x480.png?v=1704363999" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
-            <button type="button" class="software-card" data-software="2" style="--tool-color: #93ed94" aria-haspopup="dialog">
-              <span class="software-mark" aria-hidden="true">BS</span>
-              <span><strong>Bambu Studio</strong><small>Impressão 3D · Bambu Lab</small></span>
+            <button type="button" class="software-card" data-software="2" style="--tool-color: #93ed94" aria-haspopup="dialog" aria-label="Bambu Studio">
+              <img class="software-logo" src="https://cdn-forum.bambulab.com/original/3X/c/d/cdcf93eda20dae5eae18a529ea1745c777978592.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
-            <button type="button" class="software-card" data-software="3" style="--tool-color: #c3eb8a" aria-haspopup="dialog">
-              <span class="software-mark" aria-hidden="true">CD</span>
-              <span><strong>CorelDRAW</strong><small>Design vetorial</small></span>
+            <button type="button" class="software-card" data-software="3" style="--tool-color: #c3eb8a" aria-haspopup="dialog" aria-label="CorelDRAW">
+              <img class="software-logo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/f6/04/9c/f6049c1d-68a4-2a43-a9f7-84250aa2567f/CorelDraw.png/1200x630bb.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
-            <button type="button" class="software-card" data-software="4" style="--tool-color: #e0acff" aria-haspopup="dialog">
-              <span class="software-mark" aria-hidden="true">FI</span>
-              <span><strong>Figma</strong><small>Interfaces e protótipos</small></span>
+            <button type="button" class="software-card" data-software="4" style="--tool-color: #e0acff" aria-haspopup="dialog" aria-label="Figma">
+              <img class="software-logo" src="https://w7.pngwing.com/pngs/911/515/png-transparent-figma-logo-brand-logos-brands-in-colors-icon.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
-            <button type="button" class="software-card" data-software="5" style="--tool-color: #ff9d9d" aria-haspopup="dialog">
-              <span class="software-mark" aria-hidden="true">SW</span>
-              <span><strong>SOLIDWORKS</strong><small>CAD mecânico</small></span>
+            <button type="button" class="software-card" data-software="5" style="--tool-color: #ff9d9d" aria-haspopup="dialog" aria-label="SOLIDWORKS">
+              <img class="software-logo" src="https://cdn.freebiesupply.com/logos/thumbs/2x/solidworks-logo.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
-            <button type="button" class="software-card" data-software="6" style="--tool-color: #9dd0ff" aria-haspopup="dialog">
-              <span class="software-mark" aria-hidden="true">ON</span>
-              <span><strong>Onshape</strong><small>CAD colaborativo</small></span>
+            <button type="button" class="software-card" data-software="6" style="--tool-color: #9dd0ff" aria-haspopup="dialog" aria-label="Onshape">
+              <img class="software-logo" src="https://upload.wikimedia.org/wikipedia/commons/4/45/Onshape_logo_full.png" alt="" width="88" height="56" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer">
             </button>
-          </div>
-          <div class="software-controls" hidden>
-            <button type="button" data-step="-1" aria-label="Ferramenta anterior">↑</button>
-            <span class="software-position" aria-live="polite"></span>
-            <button type="button" data-step="1" aria-label="Próxima ferramenta">↓</button>
           </div>
         </div>
       </div>
@@ -1436,8 +1413,6 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
   const track = document.querySelector('.software-track');
   const reel = track.closest('.software-reel');
   const cards = [...track.querySelectorAll('.software-card')];
-  const controls = reel.querySelector('.software-controls');
-  const position = reel.querySelector('.software-position');
   const dialog = document.querySelector('.software-dialog');
   const details = [["Organizo imagens, som e legendas para contar uma história em vídeo.","Editar cortes, ajustar o ritmo e legendar vídeos curtos.","Desenvolvo narrativa visual e aprendo a adaptar o mesmo conteúdo para públicos e formatos diferentes.","Equipes de marketing, comunicação e produção audiovisual podem usar a ferramenta para redes sociais e apresentações." ] ,
     ["Preparo arquivos vetoriais para equipamentos de corte e gravação a laser.","Separar corte e gravação em camadas e organizar a ordem das operações.","Aprendo a relacionar o desenho às exigências do material e a conferir o arquivo antes de produzir.","Oficinas, fab labs e empresas de comunicação visual podem produzir gabaritos, placas e peças personalizadas." ] ,
@@ -1464,13 +1439,44 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
       card.toggleAttribute('data-offstage', Math.abs(slot) > 1);
       card.tabIndex = slot === 0 ? 0 : -1;
     }
-    position.textContent = (active + 1) + ' / ' + total;
   }
 
-  controls.addEventListener('click', event => {
-    const control = event.target.closest('[data-step]');
-    if (control) show(active + Number(control.dataset.step));
-  });
+  let wheelDistance = 0;
+  let lastWheelTime = -Infinity;
+  let lastWheelStep = -Infinity;
+
+  track.addEventListener('wheel', event => {
+    if (event.ctrlKey || !event.cancelable || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const direction = Math.sign(event.deltaY);
+    const next = active + direction;
+    if (next < 0 || next >= cards.length) {
+      wheelDistance = 0;
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.timeStamp - lastWheelTime > 160 || Math.sign(wheelDistance) !== direction) wheelDistance = 0;
+    lastWheelTime = event.timeStamp;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientHeight : 1;
+    wheelDistance += event.deltaY * unit;
+    if (Math.abs(wheelDistance) < 34 || event.timeStamp - lastWheelStep < 115) return;
+    wheelDistance = 0;
+    lastWheelStep = event.timeStamp;
+    const hadFocus = track.contains(document.activeElement);
+    show(next);
+    if (hadFocus) cards[active].focus({preventScroll: true});
+  }, {passive: false});
+
+  for (const card of cards) {
+    const logo = card.querySelector('img');
+    function showName() {
+      logo.hidden = true;
+      card.dataset.logoMissing = '';
+    }
+    logo.addEventListener('error', showName, {once: true});
+    if (logo.complete && !logo.naturalWidth) showName();
+  }
 
   reel.addEventListener('keydown', event => {
     if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -1502,7 +1508,7 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
     const [summary, ...points] = details[index];
     show(index);
     opener = card;
-    dialog.querySelector('h3').textContent = card.querySelector('strong').textContent;
+    dialog.querySelector('h3').textContent = card.getAttribute('aria-label');
     dialog.querySelector('.software-summary').textContent = summary;
     dialog.querySelectorAll('dd').forEach((item, i) => { item.textContent = points[i]; });
     dialog.style.setProperty('--tool-color', card.style.getPropertyValue('--tool-color'));
@@ -1512,7 +1518,6 @@ body.panel-open #premios{height:calc(100svh - 86px - env(safe-area-inset-bottom)
   dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
   show(active);
   track.dataset.ready = '';
-  controls.hidden = false;
 })();
 </script>
 </body>
